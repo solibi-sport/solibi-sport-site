@@ -17,22 +17,20 @@
         font-family: 'Rubik', sans-serif;
     }
 
-    /* צד ימין: לוגו */
     .header-logo {
-        font-size: 30px;
-        font-weight: 900;
-        letter-spacing: 2px;
-        color: #ffffff;
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        transition: transform 0.3s ease, text-shadow 0.3s ease;
-    }
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-right: 8px;   /* הרחקה קלה מהקצה הימני */
+    margin-left: 16px;  /* מרווח נשימה מול תפריט הניווט */
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
 
-    .header-logo:hover {
-        transform: scale(1.04);
-        text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
-    }
+.header-logo:hover {
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.45));
+}
 
     .header-logo .dot {
         color: #D4AF37;
@@ -189,17 +187,24 @@
     }
 
     /* התאמת התווית הצפה גם במובייל כדי שלא תיחתך בגלילה אופקית */
-    @media screen and (max-width: 768px) {
-        html body .main-nav {
-            padding-top: 10px !important;
-            overflow-y: visible !important;
-        }
-        .nav-soon-pill {
-            top: -7px;
-            font-size: 8.5px;
-            padding: 1px 6px;
-        }
+   @media screen and (max-width: 768px) {
+    html body .main-nav {
+        padding-top: 10px !important;
+        overflow-y: visible !important;
     }
+    .nav-soon-pill {
+        top: -7px;
+        font-size: 8.5px;
+        padding: 1px 6px;
+    }
+    .header-logo {
+        margin-right: 4px;
+        margin-left: 8px;
+    }
+    .header-logo img {
+        height: 34px;
+    }
+}
 
     /* =========================================
        חלונית התראה גלובלית: "כרגע לא זמין - בקרוב!"
@@ -315,11 +320,21 @@
         transform: translateY(-1px);
         filter: brightness(1.07);
     }
+
+.header-logo img {
+    height: 65px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
 </style>
 
 <header class="top-header">
     <!-- ימין: לוגו האתר -->
-    <a href="index.html" class="header-logo">SOLIBI<span class="dot">.</span></a>
+    <a href="index.html" class="header-logo" aria-label="סוליבי ספורט">
+    <img src="images/logo.png" alt="סוליבי ספורט">
+</a>
     
     <!-- מרכז: הכותרות בתוך מסגרת זהב אינטראקטיבית -->
     <nav class="main-nav">
