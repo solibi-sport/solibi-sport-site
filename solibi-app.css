@@ -585,3 +585,237 @@ html body .site-footer {
         0 -10px 30px rgba(0, 0, 0, 0.92),
         inset 0 1.5px 0 rgba(255, 255, 255, 0.14) !important;
 }
+
+/* ==========================================================================
+   התאמה מלאה ללפטופים (13"–16") + דריסת נעילות 100vh מקומיות + גלילת זהב מימין
+   ========================================================================== */
+
+html[dir="rtl"],
+html {
+    direction: rtl !important;
+    overflow-x: hidden !important;
+    scrollbar-width: thin;
+    scrollbar-color: #D4AF37 #08090c;
+}
+
+/* עיצוב מוזהב לכל פסי הגלילה באתר ובחלונות הצפים (Chrome / Edge / Safari) */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #08090c;
+    border-left: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #F5D76E 0%, #D4AF37 55%, #9e7b1b 100%);
+    border-radius: 999px;
+    border: 2px solid #08090c;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #FFF3B0 0%, #F5D76E 60%, #D4AF37 100%);
+}
+
+/* כיוון RTL לכל אזורי הגלילה הפנימיים (עגלה, קופה, מודאל מיסטרי, תקנון, אודות) */
+.mm-body-grid,
+.mystery-modal-window,
+.cart-items-inner,
+.order-items-mini,
+.about-scroll-area,
+.contact-scroll-area,
+.terms-scroll-area,
+.modal-scroll {
+    direction: rtl !important;
+    scrollbar-width: thin;
+    scrollbar-color: #D4AF37 #0b0c10;
+}
+
+/* ==========================================================================
+   שחרור נעילת 100vh וביטול zoom מוגזם במסכי לפטופ ומסכים נמוכים
+   (ספציפיות גבוהה שמנצחת את ה-<style> הפנימי של כל הדפים!)
+   ========================================================================== */
+@media screen and (max-height: 920px), screen and (max-width: 1600px) {
+
+    /* 1. שחרור ה-html וה-body מנעילת 100vh כדי שתמיד תהיה גלילה כשצריך */
+    html[dir="rtl"],
+    html[lang="he"],
+    html[dir="rtl"] body,
+    html[dir="rtl"] body.terms-page-body,
+    html[dir="rtl"] body.about-page-body,
+    html[dir="rtl"] body.accessibility-page-body,
+    html[dir="rtl"] body.contact-page-body,
+    html[dir="rtl"] body.cart-page-body,
+    html[dir="rtl"] body.checkout-page-body,
+    html[dir="rtl"] body.login-page-body,
+    html[dir="rtl"] body.profile-page-body,
+    html[dir="rtl"] body.raffle-page-body {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 100vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    /* 2. מרווח נושם לבמה המרכזית בין ההדר לפוטר בלפטופ */
+    html[dir="rtl"] body .terms-main-container,
+    html[dir="rtl"] body .about-main-container,
+    html[dir="rtl"] body .main-container,
+    html[dir="rtl"] body .contact-main-container,
+    html[dir="rtl"] body .cart-main-container,
+    html[dir="rtl"] body .checkout-main-container {
+        padding: 24px 20px !important;
+        align-items: center !important;
+    }
+
+    /* 3. ביטול ה-zoom: 1.15 והסרת תקרת max-height: 560px שחותכת קוביות בלפטופ */
+    html[dir="rtl"] body .terms-glass-box,
+    html[dir="rtl"] body .about-glass-box,
+    html[dir="rtl"] body .glass-box,
+    html[dir="rtl"] body .contact-glass-box,
+    html[dir="rtl"] body .cart-glass-box,
+    html[dir="rtl"] body .checkout-glass-box,
+    html[dir="rtl"] body .login-glass-box {
+        zoom: 1 !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    /* 4. שחרור אזורי התוכן הפנימיים שלא יחתכו שורות תחתונות */
+    html[dir="rtl"] body .terms-scroll-area,
+    html[dir="rtl"] body .about-scroll-area,
+    html[dir="rtl"] body .contact-scroll-area {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* בעגלה ובקופה - שמירה על גלילה פנימית נוחה לרשימת המוצרים בלי לנפח את הדף */
+    html[dir="rtl"] body .cart-items-inner {
+        max-height: 320px !important;
+    }
+    html[dir="rtl"] body .order-items-mini {
+        max-height: 210px !important;
+    }
+}
+
+/* ==========================================================================
+   התאמת פרופורציות לדף הבית וההדר בלפטופים (769px עד 1550px)
+   ========================================================================== */
+@media screen and (min-width: 769px) and (max-width: 1550px) {
+
+    html[dir="rtl"] body .top-header {
+        height: 74px !important;
+        padding: 0 22px !important;
+    }
+
+    html[dir="rtl"] body .top-header {
+        height: 78px !important;
+        padding: 0 24px !important;
+    }
+
+    html[dir="rtl"] body .header-logo img,
+    html[dir="rtl"] body .top-header img[src*="logo"] {
+        height: 48px !important;
+        max-height: 52px !important;
+        width: auto !important;
+    }
+
+    html[dir="rtl"] body .gold-nav-item,
+    html[dir="rtl"] body .gold-btn {
+        padding: 7px 13px !important;
+        font-size: 13.5px !important;
+    }
+
+    html[dir="rtl"] body .header-search-wrapper,
+    html[dir="rtl"] body .header-search-input {
+        max-width: 205px !important;
+    }
+
+    html[dir="rtl"] body .full-hero-slider {
+        height: 250px !important;
+    }
+
+    html[dir="rtl"] body .slide-center-img img {
+        max-height: 160px !important;
+    }
+
+    html[dir="rtl"] body .price-side {
+        font-size: 25px !important;
+    }
+
+    html[dir="rtl"] body .featured-categories-section {
+        width: 95% !important;
+        max-width: 1240px !important;
+        margin-bottom: 85px !important;
+        padding: 0 16px !important;
+    }
+
+    html[dir="rtl"] body .home-tabs-header {
+        margin: 26px 0 22px 0 !important;
+    }
+
+    html[dir="rtl"] body #cat-mystery.solibi-cards-grid,
+    html[dir="rtl"] body .solibi-cards-grid {
+        gap: 16px !important;
+    }
+
+    html[dir="rtl"] body .solibi-card {
+        height: 320px !important;
+        padding: 14px !important;
+    }
+
+    html[dir="rtl"] body .solibi-card-img-wrap img {
+        max-height: 132px !important;
+    }
+
+    html[dir="rtl"] body .solibi-card-info h3 {
+        font-size: 15px !important;
+    }
+
+    html[dir="rtl"] body .solibi-bottom-split {
+        gap: 36px !important;
+        margin-top: 85px !important;
+        padding-top: 75px !important;
+    }
+
+    html[dir="rtl"] body .solibi-feature-box {
+        padding: 26px 28px !important;
+    }
+
+    html[dir="rtl"] body .vip-title {
+        font-size: 22px !important;
+    }
+
+    html[dir="rtl"] body .mystery-modal-window {
+        max-width: 96vw !important;
+        max-height: 92vh !important;
+    }
+
+    html[dir="rtl"] body .mm-body-grid {
+        padding: 16px 18px !important;
+        gap: 18px !important;
+    }
+}
+
+/* לפטופים קטנים / זום 150% (769px–1180px): 2 קוביות מרווחות בשורה */
+@media screen and (min-width: 769px) and (max-width: 1180px) {
+    html[dir="rtl"] body #cat-mystery.solibi-cards-grid,
+    html[dir="rtl"] body .solibi-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+    }
+
+    html[dir="rtl"] body .solibi-bottom-split {
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+    }
+}
+
+/* הסתרת פס הגלילה הראשי של הדף כשחלון צף פתוח (מניעת גלילה כפולה) */
+html.solibi-modal-open,
+html.solibi-modal-open body {
+    overflow: hidden !important;
+}

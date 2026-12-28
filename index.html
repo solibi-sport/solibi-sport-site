@@ -1094,6 +1094,469 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* הגדלת תמונות המוצרים בקוביות + פיצוי על השוליים השקופים של קופסת הקלפים */
+@media screen and (min-width: 769px) {
+    html body .solibi-card {
+        height: 350px !important;
+    }
+
+    html body .solibi-card-img-wrap img {
+        max-height: 155px !important;
+        max-width: 90% !important;
+    }
+}
+
+/* הגדלה ממוקדת לקופסת הקלפים והמדבקות (בקובייה, בבאנר ההירו ובחלון הצף) */
+html body .solibi-card-img-wrap img[src*="mystery-cards"] {
+    transform: scale(1.80) !important;
+}
+
+html body .solibi-card:hover .solibi-card-img-wrap img[src*="mystery-cards"] {
+    transform: scale(1.88) !important;
+}
+
+/* הגדלה קלה גם לשקית החולצות כדי שתשב באותה נוכחות */
+html body .solibi-card-img-wrap img[src*="mystery-kits"] {
+    transform: scale(1.15) !important;
+}
+
+html body .solibi-card:hover .solibi-card-img-wrap img[src*="mystery-kits"] {
+    transform: scale(1.24) !important;
+}
+
+/* פיצוי גם בבאנר העליון (ההירו) ובחלון המוצר הצף עבור קופסת הקלפים */
+html body .slide-center-img img[src*="mystery-cards"] {
+    transform: scale(1.55) !important;
+}
+
+/* הגדלה לתמונת המיסטרי בובות (וגם למגה מיסטרי שמשתמשת בה כרגע) שתתאים לנוכחות של הקלפים */
+html body .solibi-card-img-wrap img[src*="soccerwe-mistery-pack"],
+html body .solibi-card-img-wrap img[src*="funko-pop"] {
+    transform: scale(1.18) !important;
+}
+
+html body .solibi-card:hover .solibi-card-img-wrap img[src*="soccerwe-mistery-pack"],
+html body .solibi-card:hover .solibi-card-img-wrap img[src*="funko-pop"] {
+    transform: scale(1.25) !important;
+}
+
+/* =========================================================
+   שדרוג וסדר פלס בחלון המוצר הצף (Mystery Modal)
+   ========================================================= */
+.mystery-modal-window {
+    max-width: 1140px !important;
+}
+
+.mm-body-grid {
+    grid-template-columns: 1.12fr 0.88fr !important;
+    gap: 26px !important;
+    padding: 24px 26px !important;
+    align-items: start !important;
+}
+
+/* כותרת ראשית נקייה ומודגשת בצד ימין */
+.mm-head {
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(245, 215, 110, 0.18);
+    margin-bottom: 4px;
+}
+.mm-head h2 {
+    font-size: 22px !important;
+    margin-bottom: 6px !important;
+}
+.mm-head p {
+    font-size: 13.5px !important;
+    color: #94a3b8 !important;
+}
+
+/* כרטיסי המסלולים (ימין) - מרווחים, סימטריים וברורים */
+.mm-pack-card {
+    padding: 18px 20px !important;
+    gap: 11px !important;
+    border-radius: 16px !important;
+}
+.mm-pack-top {
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+.mm-pack-name {
+    font-size: 17px !important;
+}
+.mm-pack-sub {
+    font-size: 13px !important;
+    color: #94a3b8 !important;
+    line-height: 1.5 !important;
+}
+.mm-pack-perks {
+    gap: 7px !important;
+    font-size: 12.8px !important;
+    padding: 6px 0 2px 0;
+}
+.mm-pack-buy-row {
+    padding-top: 12px !important;
+    margin-top: 4px !important;
+}
+.mm-pack-price {
+    font-size: 22px !important;
+}
+.mm-add-btn {
+    padding: 10px 22px !important;
+    font-size: 13.5px !important;
+}
+
+/* תיקון פלס לקופסת התצוגה השמאלית העליונה (ללא חיתוך טקסט!) */
+.mm-box-panel {
+    padding: 16px 18px !important;
+    gap: 12px !important;
+    border-radius: 16px !important;
+}
+.mm-main-preview {
+    display: grid !important;
+    grid-template-columns: 115px 1fr !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding-bottom: 14px !important;
+}
+.mm-preview-img-box {
+    width: 115px;
+    height: 92px;
+    background: radial-gradient(circle, rgba(245, 215, 110, 0.20) 0%, rgba(10, 11, 15, 0.95) 75%);
+    border: 1px solid rgba(245, 215, 110, 0.45);
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* מונע מהתמונה לעלות על המלל שלידה */
+    flex-shrink: 0;
+}
+.mm-preview-img-box img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    background: none !important;
+    border: none !important;
+    padding: 4px !important;
+    transform: scale(1.42); /* מגדיל את קופסת הקלפים רק בתוך המסגרת שלה */
+}
+
+/* 4 קוביות הנושאים הקטנות - קומפקטיות ומיושרות בשורה נקייה */
+.mm-gallery-track {
+    gap: 8px !important;
+}
+.mm-thumb-card {
+    height: 68px !important;
+    padding: 8px 6px !important;
+    justify-content: center !important;
+    gap: 6px !important;
+}
+.mm-thumb-fallback {
+    height: auto !important;
+    font-size: 17px !important;
+}
+.mm-thumb-lbl {
+    font-size: 10.5px !important;
+}
+
+/* טבלת סיכויי הפגיעה (Odds) - קריאה, מיושרת ובלי שבירת סוגריים באנגלית */
+.mm-spec-item {
+    padding: 10px 13px !important;
+    gap: 5px !important;
+}
+.mm-spec-top {
+    display: grid !important;
+    grid-template-columns: 1fr auto !important;
+    align-items: center !important;
+    gap: 12px !important;
+    font-size: 12.8px !important;
+}
+.mm-hit-pill {
+    font-size: 10.5px !important;
+    padding: 3px 9px !important;
+}
+.mm-spec-sub {
+    font-size: 11.5px !important;
+    line-height: 1.45 !important;
+}
+
+/* הגדלה מותאמת למארז המגה מיסטרי 3 ב-1 */
+html body .solibi-card-img-wrap img[src*="mega-mystery"] {
+    transform: scale(1.40) !important;
+}
+
+html body .solibi-card:hover .solibi-card-img-wrap img[src*="mega-mystery"] {
+    transform: scale(1.48) !important;
+}
+
+/* העברת פס הגלילה של החלון הצף לצד ימין בלי לשנות את מיקום העמודות או הטקסט */
+html body .mm-body-grid {
+    direction: ltr !important;
+    grid-template-columns: 0.88fr 1.12fr !important;
+}
+
+/* שמירה על עמודת המסלולים בצד ימין ועמודת התצוגה/סיכויים בצד שמאל */
+html body .mm-right-col {
+    direction: rtl !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+}
+
+html body .mm-left-col {
+    direction: rtl !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+}
+
+/* התאמה למסכים צרים/טאבלט כשהעמודות יורדות אחת מתחת לשנייה */
+@media (max-width: 940px) {
+    html body .mm-body-grid {
+        grid-template-columns: 1fr !important;
+    }
+    html body .mm-right-col {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+    }
+    html body .mm-left-col {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+    }
+}
+
+/* כיתוב רקע רחב עם קו מתאר מוזהב (Gold Outline) על פני ההירו */
+html body .hero-slide .bg-text {
+    font-size: clamp(95px, 11.5vw, 185px) !important;
+    letter-spacing: 0.14em !important;
+    color: transparent !important;
+    -webkit-text-stroke: 1.8px rgba(245, 215, 110, 0.16) !important;
+    text-shadow: 0 0 28px rgba(212, 175, 55, 0.08) !important;
+    top: 46% !important;
+    z-index: 1 !important;
+    line-height: 1 !important;
+}
+
+html body .hero-slide .slide-center-img {
+    z-index: 5 !important;
+}
+
+/* העברת הילת הזהב מהפינה השמאלית-עליונה אל מאחורי התמונה במרכז הקובייה */
+html body #view-home .solibi-card,
+html body #cat-mystery .solibi-card {
+    background:
+        radial-gradient(circle at 50% 40%, rgba(245, 215, 110, 0.38) 0%, rgba(212, 175, 55, 0.09) 35%, transparent 65%),
+        linear-gradient(160deg, #16181f 0%, #0c0d11 55%, #111319 100%) !important;
+}
+
+html body #view-home .solibi-card:hover,
+html body #cat-mystery .solibi-card:hover {
+    background:
+        radial-gradient(circle at 50% 40%, rgba(245, 215, 110, 0.30) 0%, rgba(212, 175, 55, 0.13) 38%, transparent 68%),
+        linear-gradient(160deg, #1b1e26 0%, #0f1116 55%, #151820 100%) !important;
+}
+
+/* =========================================================
+   התאמת תמונת התוכן הפנורמית בהירו ובחלון הצף
+   ========================================================= */
+
+/* 1. החזרת גובה ההירו המקורי (300px) + מתיחת התמונה לצדדים בלבד */
+@media screen and (min-width: 769px) {
+    html body .full-hero-slider {
+        height: 300px !important;
+    }
+
+    html body .full-hero-slider .slide-center-img {
+        max-width: 90% !important;
+        width: 90% !important;
+        height: 84% !important;
+    }
+
+    html body .full-hero-slider .slide-center-img img[src*="mystery-kits-split"] {
+        max-height: 240px !important; /* מנצל את הגובה הקיים בתוך ה-300px בלי להגביה את ההירו */
+        max-width: 100% !important;
+        width: auto !important;
+        height: auto !important;
+        transform: scaleX(1.22) !important; /* מותח רק לצדדים! */
+        border-radius: 12px;
+        filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 18px rgba(212, 175, 55, 0.16)) !important;
+    }
+
+    /* התאמת במת האור הזהובה מתחת לפריסה הרחבה */
+    html body .full-hero-slider .slide-center-img::after {
+        width: 640px !important;
+        height: 20px !important;
+        bottom: -8px !important;
+    }
+}
+
+/* שמירה על גובה 250px הקומפקטי גם בלפטופים */
+@media screen and (min-width: 769px) and (max-width: 1550px) {
+    html body .full-hero-slider {
+        height: 250px !important;
+    }
+
+    html body .full-hero-slider .slide-center-img img[src*="mystery-kits-split"] {
+        max-height: 198px !important;
+        transform: scaleX(1.26) !important;
+    }
+}
+
+/* 2. מסגרת תצוגה יוקרתית לתמונת "תוכן המיסטרי" בחלון הצף */
+.mm-content-showcase-box {
+    width: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(245, 215, 110, 0.14) 0%, #07080b 80%);
+    border: 1px solid rgba(245, 215, 110, 0.42);
+    border-radius: 13px;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.85);
+}
+
+.mm-content-showcase-box img {
+    width: 100%;
+    max-height: 195px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.mm-content-showcase-box:hover img {
+    transform: scale(1.03);
+}
+
+/* =========================================================
+   יישור גובה שווה (פלס) בין הקוביות מימין לקובייה השמאלית התחתונה
+   ========================================================= */
+@media screen and (min-width: 941px) {
+    html body .mm-body-grid {
+        align-items: stretch !important;
+    }
+
+    html body .mm-right-col,
+    html body .mm-left-col {
+        height: 100% !important;
+    }
+
+    /* מתיחה שווה של 2 קוביות המסלולים מימין עד לקו הסיום של צד שמאל */
+    html body .mm-right-col .mm-pack-card {
+        flex: 1 1 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+    }
+
+    html body .mm-right-col .mm-pack-buy-row {
+        margin-top: auto !important;
+    }
+}
+
+/* עיצוב משודרג ומסודר לקוביית הפירוט וסיכויי הפגיעה */
+.mm-spec-badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.mm-mini-guarantee {
+    font-size: 10.8px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    color: #86efac;
+}
+
+.mm-mini-odds {
+    font-size: 10.8px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(245, 215, 110, 0.16);
+    border: 1px solid rgba(245, 215, 110, 0.5);
+    color: #FFF3B0;
+}
+
+/* =========================================================
+   כוונון גובה חכם לחלון הצף (מינימום גלילה, מקסימום קריאות)
+   ========================================================= */
+html body .mystery-modal-window {
+    max-width: 1200px !important;
+    max-height: 93vh !important;
+}
+
+html body .mm-top-strip {
+    padding: 10px 20px !important;
+}
+
+html body .mm-body-grid {
+    padding: 16px 22px !important;
+    gap: 20px !important;
+}
+
+html body .mm-right-col,
+html body .mm-left-col {
+    gap: 10px !important;
+}
+
+html body .mm-head {
+    padding-bottom: 7px !important;
+    margin-bottom: 0 !important;
+}
+
+html body .mm-head h2 {
+    font-size: 20px !important;
+    margin-bottom: 3px !important;
+}
+
+html body .mm-head p {
+    font-size: 12.8px !important;
+}
+
+/* כרטיסי המסלולים מימין - מהודקים אך מרווחים ונעימים לעין */
+html body .mm-pack-card {
+    padding: 14px 18px !important;
+    gap: 8px !important;
+}
+
+html body .mm-pack-perks {
+    gap: 5px !important;
+    padding: 3px 0 1px 0 !important;
+    font-size: 12.5px !important;
+}
+
+html body .mm-pack-buy-row {
+    padding-top: 9px !important;
+    margin-top: 2px !important;
+}
+
+/* קוביות התצוגה והסיכויים משמאל */
+html body .mm-box-panel {
+    padding: 12px 15px !important;
+    gap: 8px !important;
+}
+
+html body .mm-content-showcase-box {
+    padding: 7px !important;
+}
+
+html body .mm-content-showcase-box img {
+    max-height: 152px !important; /* גובה אידיאלי שמראה את הקלפים בבירור וחוסך גלילה */
+}
+
+html body .mm-spec-item {
+    padding: 8px 11px !important;
+    gap: 5px !important;
+}
+
+html body .mm-spec-top {
+    font-size: 12.4px !important;
+}
+
     </style>
     <link rel="stylesheet" href="mobile-webapp.css" media="(max-width: 768px)">
 </head>
@@ -1119,7 +1582,7 @@
                         <div class="hero-slide active">
                             <div class="bg-text">מיסטרי בוקס</div>
                             <div class="slide-center-img" style="cursor:pointer;" onclick="openSolibiMysteryModal('cards')">
-                                <img src="images/soccerwe-mistery-pack.jpg.png" alt="מיסטרי קלפים ומדבקות">
+                                <img src="images/mystery-kits-split.webp.png" alt="תוכן מארזי מיסטרי קלפים ומדבקות">
                             </div>
                             <div class="slide-bottom-info">
                                 <div class="price-side">החל מ-49.90 ₪</div>
@@ -1147,7 +1610,7 @@
                         <a href="javascript:void(0)" class="solibi-card" onclick="openSolibiMysteryModal('cards')">
                             <span class="cube-badge"><i class="fa-solid fa-fire"></i> הכי מבוקש</span>
                             <div class="solibi-card-img-wrap">
-                                <img src="images/pack-ucl-2010.jpg" alt="מיסטרי קלפים" onerror="this.src='images/soccerwe-mistery-pack.jpg.png'">
+                               <img src="images/mystery-cards.webp.png" alt="מיסטרי קלפים ומדבקות">
                             </div>
                             <div class="solibi-card-info">
                                 <h3>מיסטרי קלפים ומדבקות</h3>
@@ -1164,8 +1627,8 @@
                             <span class="soon-red-ribbon"><i class="fa-solid fa-clock"></i> בקרוב</span>
                             <span class="cube-badge"><i class="fa-solid fa-crown"></i> מהדורת VIP</span>
                             <div class="solibi-card-img-wrap">
-                                <img src="images/soccerwe-mistery-pack.jpg.png" alt="מיסטרי חולצות">
-                            </div>
+    <img src="images/mystery-kits.webp.png" alt="מיסטרי חולצות כדורגל">
+</div>
                             <div class="solibi-card-info">
                                 <h3>מיסטרי חולצות כדורגל</h3>
                                 <p class="cube-subtext">חולצת מועדון או נבחרת בהפתעה</p>
@@ -1198,7 +1661,7 @@
                             <span class="soon-red-ribbon"><i class="fa-solid fa-clock"></i> בקרוב</span>
                             <span class="cube-badge"><i class="fa-solid fa-crown"></i> מארז 3 ב-1</span>
                             <div class="solibi-card-img-wrap">
-                                <img src="images/mega-mystery-vip.png" alt="מגה מיסטרי" onerror="this.src='images/soccerwe-mistery-pack.jpg.png'">
+                                <img src="images/mega-mystery.webp.png" alt="מגה מיסטרי">
                             </div>
                             <div class="solibi-card-info">
                                 <h3>מגה מיסטרי</h3>
@@ -1374,75 +1837,88 @@
         const MYSTERY_VAULT_DATA = {
             cards: {
                 stripTitle: 'סוליבי ספורט • מארזי מיסטרי קלפים ומדבקות כדורגל',
-                mainImg: 'images/pack-ucl-2010.jpg',
-                fallbackImg: 'images/soccerwe-mistery-pack.jpg.png',
-                pills: ['מעטפות סגורות מקוריות Topps & Panini', 'כולל הגנה קשיחה לקלפים נדירים'],
+                mainImg: 'images/mystery-cards.webp.png',
+                fallbackImg: 'images/mystery-cards.webp.png',
+                pills: ['מעטפות מקוריות Topps & Panini', 'הגנה קשיחה לקלפים נדירים'],
                 rightTitle: 'בחר את סוג מארז הקלפים והמדבקות',
-                rightDesc: 'הפרדה ברורה בין מארז אספנים מקצועי לבוגרים המחפשים קלפי ערך ונדירות גבוהה, לבין מארז חווייתי המותאם במיוחד לילדים ולאספנים בתחילת הדרך.',
+                rightDesc: 'מסלול PRO מקצועי לבוגרים ואספנים המחפשים נדירות וערך, או מסלול חווייתי ועשיר לילדים ומתחילים.',
                 needsSize: false,
-                gallery: [
-                    { img: 'images/pack-ucl-2010.jpg', icon: 'fa-clone', label: 'ליגת האלופות' },
-                    { img: 'images/cards-numbered.jpg', icon: 'fa-gem', label: 'קלפי PRO ממוספרים' },
-                    { img: 'images/cards-kids-pack.jpg', icon: 'fa-star', label: 'ילדים ומדבקות' },
-                    { img: 'images/cards-autograph.jpg', icon: 'fa-signature', label: 'חתימה ו-Relic' }
-                ],
+                gallery: [],
                 packs: [
                     {
-                        name: 'מיסטרי אספנים PRO (לבוגרים ואספנים רציניים)',
-                        badge: 'אספנות מקצועית',
+                        name: 'מיסטרי אספנים PRO',
+                        badge: 'לבוגרים ואספנים • מומלץ',
                         featured: true,
-                        subtitle: 'בנוי לאספנים שמחפשים סדרות פרימיום, קלפי כרומיום (Chrome/Prizm), מהדורות מוגבלות וסיכויי פגיעה בקלפים ממוספרים.',
-                        price: 119.00,
+                        subtitle: 'מארז פרימיום מסדרות יוקרה (Chrome / Prizm), מהדורות מוגבלות וסיכויי פגיעה בקלפי על.',
+                        price: 99.90,
                         perks: [
-                            'מעטפות מסדרות בכירות (Topps Chrome / UCC / ליגות על)',
+                            'מעטפות רשמיות מסדרות בכירות (Topps Chrome / UCC)',
                             'קלף Special Insert / Parallel מובטח בטופלודר קשיח',
-                            'משתתף בהסתברויות הפגיעה בקלפים ממוספרים וחתימות'
+                            'משתתף בסיכויי הפגיעה בקלפים ממוספרים, מדורגים וחתימות'
                         ]
                     },
                     {
                         name: 'מיסטרי ילדים ואספנים מתחילים',
                         badge: 'מותאם לילדים',
                         featured: false,
-                        subtitle: 'שפע של מעטפות לפתיחה מהנה, מדבקות לאלבומים וקלפי כוכבים צבעוניים (אמבפה, ימאל, הולאנד, מסי ועוד) שכיף לאסוף ולהחליף.',
+                        subtitle: 'שפע מעטפות, מדבקות וכוכבי על (אמבפה, ימאל, הולאנד, מסי ועוד) שכיף לפתוח ולאסוף.',
                         price: 49.90,
                         perks: [
-                            'כמות גדולה של מעטפות קלפים ומדבקות לפתיחה כיפית',
-                            'קלפי כוכבי העל האהובים + קלף מבריק מובטח בכל מארז',
+                            'כמות עשירה של מעטפות קלפים ומדבקות לפתיחה מהנה',
+                            'קלפי כוכבים אהובים + קלף מבריק מובטח בכל מארז',
                             'שרוולי מגן ראשונים לשמירה על האוסף החדש'
                         ]
                     }
                 ],
-                leftSpecTitle: 'סוגי הקלפים במארזים וסיכויי פגיעה (Odds)',
+                leftSpecTitle: 'פירוט תכולת המיסטרי וסיכויי פגיעה (Odds)',
                 leftSpecIcon: 'fa-dice',
                 leftSpecType: 'odds',
                 leftSpecItems: [
-                    {
-                        title: 'קלפי בסיס, כוכבים ומדבקות רשמיות (Match Attax / Adrenalyn / Panini)',
-                        hitRate: 'בכל מארז (1:1)',
-                        sub: 'מעטפות סגורות מהליגות הגדולות וליגת האלופות — בסיס עשיר בכל חבילה.'
+                   {
+                        title: '1. מעטפות סגורות מקוריות (מהמאגר)',
+                        hitRate: 'מובטח: מעטפה 1',
+                        badges: [
+                            { type: 'guarantee', text: 'מובטח: מעטפה 1 סגורה בכל חבילה' },
+                            { type: 'odds', text: 'מונדיאל 2014 • יורו 2012 (פאניני)' },
+                            { type: 'odds', text: 'ליגת האלופות 10/11 ו-12/13 (פאניני)' },
+                            { type: 'odds', text: 'פרמיירליג 2001 (מרלין)' },
+                            { type: 'odds', text: 'פוטבול סטארס 21/22 ו-23/24' }
+                        ],
+                        sub: ''
                     },
                     {
-                        title: 'קלפי Parallel מבריקים / Refractor / Holo Special',
-                        hitRate: 'מובטח במארז PRO',
-                        sub: 'קלפי אפקט הולוגרפי וצבעי מקביל רשמיים המגיעים בשרוול מגן וטופלודר.'
+                        title: '2. קלפי פרימיום Topps Chrome & Panini Prizm',
+                        hitRate: 'מותגי העל',
+                        badges: [
+                            { type: 'guarantee', text: 'מובטח: 6 קלפי Base • 4 קלפי Insert • 1 קלף ממוספר' },
+                            { type: 'odds', text: 'קלף מדורג (Graded): 1 ל-15 חבילות' }
+                        ],
+                        sub: ''
                     },
                     {
-                        title: 'מעטפות וינטג׳ / טורנירי עבר (מונדיאל, יורו ועונות קודמות)',
-                        hitRate: 'אחת ל-3 מארזי PRO',
-                        sub: 'שילוב מעטפות סגורות משנים קודמות שקשה להשיג בחנויות רגילות.'
+                        title: '3. מדבקות כדורגל מרחבי העולם',
+                        hitRate: 'מובטח בחבילה',
+                        badges: [
+                            { type: 'guarantee', text: 'מובטח: 10 מדבקות רנדומליות משלל אוספים שונים' }
+                        ],
+                        sub: ''
                     },
                     {
-                        title: 'קלף ממוספר רשמי (/299 עד /10), Patch חולצה או חתימה (Autograph)',
-                        hitRate: 'אחת ל-7 מארזי PRO',
-                        sub: 'קלפי ה-Hit המבוקשים בעולם האספנות עם חותמת מקוריות רשמית.'
+                        title: '4. רטרו ישראלי (מפציצים 97 • סופרגול מכל הזמנים)',
+                        hitRate: 'נוסטלגיה כחול-לבן',
+                        badges: [
+                            { type: 'guarantee', text: 'מובטח: לפחות 2 מדבקות סופרגול ישן' },
+                            { type: 'odds', text: 'מדבקת מפציצים 97 (1 לפחות): 1 ל-3 חבילות' }
+                        ],
+                        sub: ''
                     }
                 ]
             },
 
-            kits: {
+           kits: {
                 stripTitle: 'סוליבי ספורט • מארזי מיסטרי חולצות כדורגל',
-                mainImg: 'images/soccerwe-mistery-pack.jpg.png',
-                fallbackImg: 'images/soccerwe-mistery-pack.jpg.png',
+                mainImg: 'images/mystery-kits.webp.png',
+                fallbackImg: 'images/mystery-kits.webp.png',
                 pills: ['מועדונים ונבחרות מכל העולם', 'בחירת מידה מדויקת', 'אפשרות להחריג קבוצות'],
                 rightTitle: 'בחר מידת חולצה ומסלול מיסטרי',
                 rightDesc: 'בחרו קודם את המידה המדויקת עבורכם ולאחר מכן את מסלול החולצה — הקבוצה או הנבחרת תישאר הפתעה מוחלטת עד רגע פתיחת המארז!',
@@ -1559,8 +2035,8 @@
 
             mega: {
                 stripTitle: 'סוליבי ספורט • מארז מגה מיסטרי משולב (3 ב-1)',
-                mainImg: 'images/mega-mystery-vip.png',
-                fallbackImg: 'images/soccerwe-mistery-pack.jpg.png',
+                mainImg: 'images/mega-mystery.webp.png',
+                fallbackImg: 'images/mega-mystery.webp.png',
                 pills: ['קלפים + חולצה + בובה בקופסה אחת', 'המתנה האולטימטיבית לאוהדים', 'מחיר חבילה מוזל'],
                 rightTitle: 'מארז המגה המשולב של סוליבי (כל ה-3 ביחד!)',
                 rightDesc: 'במקום לבחור רק קטגוריה אחת — מארז המגה מאחד את כל שלושת עולמות המיסטרי של החנות לקופסת הפתעה אחת גדולה: גם חולצת כדורגל במידה שלכם, גם מארז קלפים ומדבקות וגם בובת כוכב.',
@@ -1628,7 +2104,14 @@
                             <span>${item.title}</span>
                             <span class="mm-hit-pill">${item.hitRate}</span>
                         </div>
-                        <div class="mm-spec-sub">${item.sub}</div>
+                        ${item.badges && item.badges.length ? `
+                            <div class="mm-spec-badges-row">
+                                ${item.badges.map(b => `
+                                    <span class="${b.type === 'guarantee' ? 'mm-mini-guarantee' : 'mm-mini-odds'}">${b.text}</span>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                        ${item.sub ? `<div class="mm-spec-sub">${item.sub}</div>` : ''}
                     </div>
                 `).join('');
             }
@@ -1718,22 +2201,35 @@
                     <!-- שמאל: תמונת המוצר, הצצה לגלריה ופירוט התכולה/הסיכויים -->
                     <div class="mm-left-col">
                         <div class="mm-box-panel">
-                            <div class="mm-main-preview">
-                                <img src="${data.mainImg}" alt="${data.stripTitle}" onerror="this.src='${data.fallbackImg}'">
-                                <div>
-                                    <div style="font-size:14px; font-weight:900; color:#FFF3B0; margin-bottom:3px;">הצצה לתכולת המארז</div>
-                                    <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">כל מארז נאטם באריזה קשיחה לשמירה מלאה על המוצרים עד הפתיחה.</div>
+                            ${currentModalCategory === 'cards' ? `
+                                <div class="mm-spec-head" style="margin-bottom: 2px;">
+                                    <span><i class="fa-solid fa-layer-group" style="color:#F5D76E; margin-left:6px;"></i> תוכן המיסטרי • הצצה לקלפים ולמעטפות במאגר</span>
+                                    <span style="font-size:10.5px; color:#D4AF37;">ORIGINAL PACKS</span>
                                 </div>
-                            </div>
-                            <div class="mm-gallery-track">
-                                ${data.gallery.map(g => `
-                                    <div class="mm-thumb-card">
-                                        <img src="${g.img}" alt="${g.label}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                        <div class="mm-thumb-fallback"><i class="fa-solid ${g.icon}"></i></div>
-                                        <span class="mm-thumb-lbl">${g.label}</span>
+                                <div class="mm-content-showcase-box">
+                                    <img src="images/mystery-kits-split.webp.png" alt="תוכן המיסטרי - קלפים ומדבקות">
+                                </div>
+                                
+                            ` : `
+                                <div class="mm-main-preview">
+                                    <div class="mm-preview-img-box">
+                                        <img src="${data.mainImg}" alt="${data.stripTitle}" onerror="this.src='${data.fallbackImg}'">
                                     </div>
-                                `).join('')}
-                            </div>
+                                    <div>
+                                        <div style="font-size:14.5px; font-weight:900; color:#FFF3B0; margin-bottom:4px;">הצצה לתכולת המארז</div>
+                                        <div style="font-size:12.5px; color:#cbd5e1; line-height:1.5;">כל מארז נאטם באריזת אספנים קשיחה ששומרת על שלמות הקלפים והמעטפות עד רגע הפתיחה.</div>
+                                    </div>
+                                </div>
+                                <div class="mm-gallery-track">
+                                    ${data.gallery.map(g => `
+                                        <div class="mm-thumb-card">
+                                            <img src="${g.img}" alt="${g.label}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                            <div class="mm-thumb-fallback"><i class="fa-solid ${g.icon}"></i></div>
+                                            <span class="mm-thumb-lbl">${g.label}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
                         </div>
 
                         <div class="mm-box-panel">
@@ -1759,12 +2255,12 @@
             excludedTeamNote = '';
             renderMysteryModal();
             document.getElementById('solibiMysteryModal').classList.add('open');
-            document.body.style.overflow = 'hidden';
+            document.documentElement.classList.add('solibi-modal-open');
         };
 
         window.closeSolibiMysteryModal = function () {
             document.getElementById('solibiMysteryModal').classList.remove('open');
-            document.body.style.overflow = '';
+            document.documentElement.classList.remove('solibi-modal-open');
         };
 
         window.setModalKitSize = function (sz) {
