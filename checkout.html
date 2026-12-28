@@ -51,19 +51,19 @@
            ========================================= */
         .checkout-glass-box {
             position: relative;
-            display: grid;
-            grid-template-columns: 1.65fr 1fr;
-            column-gap: 54px;
+            display: grid !important;
+            grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr) !important;
+            column-gap: 54px !important;
             width: 100% !important;
-            max-width: 1240px !important;
+            max-width: 1200px !important;
             height: 100% !important;
-            max-height: 575px;
+            max-height: 560px;
             background: linear-gradient(160deg, rgba(20, 24, 34, 0.96) 0%, rgba(10, 12, 17, 0.98) 100%) !important;
             border: 1px solid rgba(212, 175, 55, 0.45) !important;
             border-right: 5px solid #D4AF37 !important;
             border-radius: 22px !important;
-            padding: 24px 32px;
-            box-sizing: border-box;
+            padding: 22px 30px !important;
+            box-sizing: border-box !important;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 35px rgba(212, 175, 55, 0.12) !important;
             overflow: hidden !important;
             animation: fadeUp 0.5s ease forwards;
@@ -90,7 +90,7 @@
         }
 
         /* =========================================
-           צד ימין: אזור הטפסים (2x2 קומפקטי ללא חיתוך) + קו יהלום אנכי
+           צד ימין: אזור הטפסים + קו יהלום אנכי
            ========================================= */
         .checkout-form-wrapper {
             position: relative;
@@ -98,15 +98,18 @@
             flex-direction: column;
             height: 100%;
             min-height: 0;
+            min-width: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
         }
 
-        /* קו זהב אנכי עם יהלום בין הטפסים לסיכום ההזמנה */
         .checkout-form-wrapper::before {
             content: '';
             position: absolute;
             top: 6%;
             bottom: 6%;
-            left: -28px;
+            left: -28px !important;
             width: 2px;
             background: linear-gradient(180deg, transparent 0%, rgba(212, 175, 55, 0.75) 50%, transparent 100%);
             box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
@@ -117,7 +120,7 @@
             content: '❖';
             position: absolute;
             top: 50%;
-            left: -27px;
+            left: -27px !important;
             transform: translate(-50%, -50%);
             background: #12151e;
             border: 1px solid rgba(212, 175, 55, 0.75);
@@ -176,7 +179,6 @@
             box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
         }
 
-        /* סידור חכם של 4 הסקשנים כדי שייכנסו בול בגובה המסך ללא גלילה! */
         .checkout-form-side {
             flex: 1 1 auto;
             min-height: 0;
@@ -184,6 +186,16 @@
             flex-direction: column;
             justify-content: space-between;
             gap: 10px;
+        }
+
+        .top-forms-row,
+        .form-section,
+        .form-grid,
+        .input-group,
+        .input-group input {
+            min-width: 0 !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
         }
 
         .top-forms-row {
@@ -251,7 +263,11 @@
             transition: all 0.25s ease;
             background: rgba(7, 9, 13, 0.95) !important;
             color: #ffffff !important;
-            box-sizing: border-box;
+        }
+
+        .input-group input.input-error {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.35) !important;
         }
 
         .input-group input:-webkit-autofill,
@@ -326,7 +342,7 @@
             font-size: 13px;
         }
         
-        /* קופסת אשראי מאוחדת וקומפקטית */
+        /* קופסת מעבר לסליקה חיצונית (במקום שדות אשראי פנימיים) */
         .credit-card-box {
             background: radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.14) 0%, rgba(7, 9, 13, 0.96) 75%);
             padding: 12px 15px;
@@ -337,6 +353,7 @@
         .cc-logos {
             display: flex;
             gap: 6px;
+            flex-wrap: wrap;
         }
 
         .cc-badge {
@@ -347,14 +364,43 @@
             padding: 2px 7px;
             border-radius: 5px;
             border: 1px solid rgba(212, 175, 55, 0.5);
-            letter-spacing: 0.8px;
+            letter-spacing: 0.6px;
         }
 
-        .cc-grid-row {
+        .external-gateway-row {
             display: grid;
-            grid-template-columns: 1.7fr 0.9fr 0.7fr 1.3fr 1.1fr;
-            gap: 8px;
-            align-items: end;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .gateway-notice-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(12, 14, 20, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 9px;
+            padding: 8px 12px;
+        }
+
+        .gateway-notice-pill i {
+            font-size: 18px;
+            color: #F5D76E;
+            flex-shrink: 0;
+        }
+
+        .gateway-notice-text {
+            font-size: 11.2px;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+
+        .gateway-notice-text strong {
+            color: #fff3b0;
+            display: block;
+            font-size: 11.8px;
+            margin-bottom: 1px;
         }
 
         /* =========================================
@@ -371,7 +417,11 @@
             justify-content: space-between;
             height: 100%;
             min-height: 0;
-            box-sizing: border-box;
+            min-width: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
         }
         
         .order-items-mini {
@@ -383,15 +433,11 @@
             flex-direction: column;
             gap: 8px;
             margin: 4px 0 12px 0;
-            padding-left: 4px;
+            padding-left: 0 !important;
         }
 
         .order-items-mini::-webkit-scrollbar {
-            width: 4px;
-        }
-        .order-items-mini::-webkit-scrollbar-thumb {
-            background: #D4AF37;
-            border-radius: 10px;
+            display: none !important;
         }
 
         .mini-item {
@@ -454,26 +500,26 @@
             white-space: nowrap;
         }
 
-        /* הודעה עדינה בתוך סיכום ההזמנה אם העגלה ריקה (במקום ה-alert הלבן של הדפדפן) */
         .empty-checkout-notice {
             margin: auto 0;
             text-align: center;
-            padding: 20px 12px;
+            padding: 14px 12px !important;
             background: rgba(7, 9, 13, 0.6);
             border: 1px dashed rgba(212, 175, 55, 0.35);
             border-radius: 12px;
         }
 
         .empty-checkout-notice i {
-            font-size: 26px;
+            font-size: 22px !important;
             color: #D4AF37;
-            margin-bottom: 8px;
+            margin-bottom: 6px !important;
             display: block;
         }
 
         .empty-checkout-notice p {
-            margin: 0 0 12px 0;
-            font-size: 13px;
+            margin: 0 0 10px 0 !important;
+            font-size: 12.5px !important;
+            line-height: 1.4 !important;
             color: #cbd5e1;
         }
 
@@ -532,7 +578,7 @@
             padding: 12px;
             border-radius: 11px;
             font-family: 'Rubik', sans-serif;
-            font-size: 15.5px;
+            font-size: 15px;
             font-weight: 900;
             cursor: pointer;
             margin-top: 12px;
@@ -560,6 +606,19 @@
             box-shadow: none;
         }
 
+        .checkout-status-msg {
+            display: none;
+            margin-top: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-align: center;
+            padding: 5px 8px;
+            border-radius: 7px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+        }
+
         .secure-badge {
             text-align: center;
             margin-top: 9px;
@@ -575,28 +634,25 @@
             color: #D4AF37;
         }
 
-        /* מודאל הצלחה */
+        /* מודאל הצלחה / מעבר לסליקה */
         .success-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9);
             z-index: 9999; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: 0.4s;
         }
         .success-overlay.active { opacity: 1; pointer-events: all; }
-        .success-modal { background: #0c0e14; border: 1.5px solid #D4AF37; padding: 32px; border-radius: 18px; text-align: center; max-width: 360px; transform: scale(0.85); transition: 0.4s; box-shadow: 0 20px 50px rgba(0,0,0,0.9), 0 0 30px rgba(212,175,55,0.25); }
+        .success-modal { background: #0c0e14; border: 1.5px solid #D4AF37; padding: 32px; border-radius: 18px; text-align: center; max-width: 390px; width: 90%; transform: scale(0.85); transition: 0.4s; box-shadow: 0 20px 50px rgba(0,0,0,0.9), 0 0 30px rgba(212,175,55,0.25); }
         .success-overlay.active .success-modal { transform: scale(1); }
         .success-icon { width: 64px; height: 64px; background: linear-gradient(135deg, #fff3b0, #D4AF37); color: #0b0c10; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px auto; font-size: 28px; }
-        .success-title { font-size: 22px; font-weight: 900; color: #D4AF37; margin: 0 0 8px 0; }
-        .success-desc { font-size: 13.5px; color: #e2e8f0; margin-bottom: 18px; line-height: 1.5; }
+        .success-title { font-size: 21px; font-weight: 900; color: #D4AF37; margin: 0 0 8px 0; }
+        .success-desc { font-size: 13.5px; color: #e2e8f0; margin-bottom: 18px; line-height: 1.55; }
         .loader-bar { width: 100%; height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; position: relative; overflow: hidden; }
-        .loader-progress { position: absolute; top: 0; right: 0; height: 100%; background: #D4AF37; width: 0%; transition: width 3s linear; }
+        .loader-progress { position: absolute; top: 0; right: 0; height: 100%; background: #D4AF37; width: 0%; transition: width 2.8s linear; }
 
-        /* =========================================
-           זום פרופורציונלי מלא (זהה לדף הפרופיל, ההתחברות והעגלה)
-           ========================================= */
         @media (min-width: 1100px) {
             .checkout-glass-box {
-                zoom: 1.15; /* מגדיל את כל הקובייה והתוכן שבה ב-15% באותה פרופורציה בדיוק */
-                max-width: 1220px !important;
-                max-height: 565px !important;
+                zoom: 1.15 !important;
+                max-width: 1200px !important;
+                max-height: 560px !important;
             }
         }
 
@@ -607,8 +663,8 @@
                 overflow-y: auto !important;
             }
             .checkout-glass-box {
-                grid-template-columns: 1fr;
-                max-height: none;
+                grid-template-columns: 1fr !important;
+                max-height: none !important;
                 gap: 24px;
             }
             .checkout-form-wrapper::before,
@@ -616,114 +672,9 @@
                 display: none;
             }
             .top-forms-row,
-            .cc-grid-row {
-                grid-template-columns: 1fr 1fr;
+            .external-gateway-row {
+                grid-template-columns: 1fr;
             }
-        }
-
-        /* =========================================
-           הגדלת הזום, הרחבת עמודת סיכום ההזמנה וביטול מוחלט של הגלילה
-           ========================================= */
-        @media (min-width: 1100px) {
-            .checkout-glass-box {
-                zoom: 1.22 !important; /* זום אין חזק וברור יותר על כל הקובייה */
-                grid-template-columns: 1.5fr 1fr !important; /* מרחיב את עמודת סיכום ההזמנה שלא תהיה צרה */
-                max-width: 1260px !important;
-                max-height: 555px !important;
-            }
-        }
-
-        /* ביטול מוחלט של פס הגלילה בסיכום ההזמנה */
-        .order-items-mini {
-            overflow: hidden !important;
-            padding-left: 0 !important;
-        }
-        .order-items-mini::-webkit-scrollbar {
-            display: none !important;
-        }
-
-        /* התאמה קומפקטית ונקייה של הודעת העגלה הריקה כדי שתשב בול בלי לחרוג */
-        .empty-checkout-notice {
-            padding: 14px 12px !important;
-        }
-        .empty-checkout-notice i {
-            font-size: 22px !important;
-            margin-bottom: 6px !important;
-        }
-        .empty-checkout-notice p {
-            margin: 0 0 10px 0 !important;
-            font-size: 12.5px !important;
-            line-height: 1.4 !important;
-        }
-
-        /* =========================================
-           תיקון סופי ומדויק לקופה - מיקום קו היהלום ומניעת חריגת טפסים
-           ========================================= */
-        .checkout-glass-box {
-            display: grid !important;
-            grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr) !important;
-            column-gap: 54px !important; /* שומר על מרווח של 54px בדיוק בשביל קו היהלום באמצע */
-            padding: 22px 30px !important;
-            box-sizing: border-box !important;
-        }
-
-        /* נועל את העמודה הימנית כדי שהקוביות של כתובת למשלוח לא יגלשו שמאלה על הקו */
-        .checkout-form-wrapper {
-            min-width: 0 !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            box-sizing: border-box !important;
-        }
-
-        /* ממרכז את קו היהלום בדיוק באמצע הרווח של ה-54px (27px מהצד) */
-        .checkout-form-wrapper::before {
-            left: -28px !important;
-        }
-        .checkout-form-wrapper::after {
-            left: -27px !important;
-        }
-
-        /* מונע מ-grid פנימי לדחוף את הקוביות של פרטים אישיים וכתובת למשלוח החוצה */
-        .top-forms-row,
-        .form-section,
-        .form-grid,
-        .input-group,
-        .input-group input {
-            min-width: 0 !important;
-            max-width: 100% !important;
-            box-sizing: border-box !important;
-        }
-
-        .checkout-summary-side {
-            min-width: 0 !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            margin: 0 !important;
-            box-sizing: border-box !important;
-        }
-
-        /* שורת 5 שדות כרטיס אשראי פרופורציונלית */
-        .cc-grid-row {
-            grid-template-columns: 1.5fr 0.85fr 0.65fr 1.2fr 1fr !important;
-            gap: 8px !important;
-            min-width: 0 !important;
-        }
-
-        @media (min-width: 1100px) {
-            .checkout-glass-box {
-                zoom: 1.15 !important;
-                max-width: 1200px !important;
-                max-height: 560px !important;
-            }
-        }
-
-        /* ביטול פס הגלילה בסיכום ההזמנה */
-        .order-items-mini {
-            overflow: hidden !important;
-            padding-left: 0 !important;
-        }
-        .order-items-mini::-webkit-scrollbar {
-            display: none !important;
         }
     </style>
 </head>
@@ -741,60 +692,60 @@
             <div class="checkout-form-wrapper">
                 <div class="section-header-block">
                     <h2 class="section-title">
-                        <span><i class="fa-solid fa-bolt"></i> קופה מהירה ותשלום מאובטח</span>
+                        <span><i class="fa-solid fa-bolt"></i> פרטי הזמנה ומעבר לתשלום מאובטח</span>
                         <span class="fast-checkout-tag"><i class="fa-solid fa-crown"></i> SOLIBI VIP CHECKOUT</span>
                     </h2>
                     <div class="gold-diamond-divider"></div>
                 </div>
 
-                <form class="checkout-form-side" autocomplete="off" onsubmit="event.preventDefault(); processPayment();">
+                <form id="solibiCheckoutForm" class="checkout-form-side" autocomplete="off" onsubmit="event.preventDefault(); startExternalPaymentFlow();">
                     
                     <!-- שורה עליונה: פרטים אישיים (ימין) + כתובת ומשלוח (שמאל) -->
                     <div class="top-forms-row">
                         <div class="form-section">
                             <h3 class="form-section-title">
-                                <span><i class="fa-solid fa-user"></i> פרטים אישיים</span>
+                                <span><i class="fa-solid fa-user"></i> פרטים אישיים *</span>
                             </h3>
                             <div class="form-grid">
                                 <div class="input-group">
-                                    <label>שם פרטי</label>
-                                    <input type="text" id="chk-fname" placeholder="ישראל" autocomplete="new-password">
+                                    <label>שם פרטי *</label>
+                                    <input type="text" id="chk-fname" placeholder="ישראל" required>
                                 </div>
                                 <div class="input-group">
-                                    <label>שם משפחה</label>
-                                    <input type="text" id="chk-lname" placeholder="ישראלי" autocomplete="new-password">
+                                    <label>שם משפחה *</label>
+                                    <input type="text" id="chk-lname" placeholder="ישראלי" required>
                                 </div>
                                 <div class="input-group">
-                                    <label>דואר אלקטרוני</label>
-                                    <input type="email" id="chk-email" placeholder="email@example.com" autocomplete="new-password">
+                                    <label>דואר אלקטרוני (לקבלה) *</label>
+                                    <input type="email" id="chk-email" placeholder="email@example.com" required>
                                 </div>
                                 <div class="input-group">
-                                    <label>מספר טלפון</label>
-                                    <input type="tel" id="chk-phone" placeholder="050-0000000" dir="ltr" style="text-align: right;" autocomplete="new-password">
+                                    <label>מספר טלפון *</label>
+                                    <input type="tel" id="chk-phone" placeholder="050-0000000" dir="ltr" style="text-align: right;" required>
                                 </div>
                             </div>
                         </div>
 
                         <div class="form-section">
                             <h3 class="form-section-title">
-                                <span><i class="fa-solid fa-location-dot"></i> כתובת למשלוח</span>
+                                <span><i class="fa-solid fa-location-dot"></i> כתובת למשלוח *</span>
                             </h3>
                             <div class="form-grid">
                                 <div class="input-group">
-                                    <label>עיר / יישוב</label>
-                                    <input type="text" id="chk-city" placeholder="הכנס עיר" autocomplete="new-password">
+                                    <label>עיר / יישוב *</label>
+                                    <input type="text" id="chk-city" placeholder="הכנס עיר" required>
                                 </div>
                                 <div class="input-group">
-                                    <label>רחוב ומספר בית</label>
-                                    <input type="text" id="chk-address" placeholder="רחוב, בית ודירה" autocomplete="new-password">
+                                    <label>רחוב ומספר בית *</label>
+                                    <input type="text" id="chk-address" placeholder="רחוב ומספר בית" required>
                                 </div>
                                 <div class="input-group">
                                     <label>דירה / קומה</label>
-                                    <input type="text" placeholder="למשל: דירה 4" autocomplete="new-password">
+                                    <input type="text" id="chk-apt" placeholder="למשל: דירה 4">
                                 </div>
                                 <div class="input-group">
                                     <label>מיקוד (אופציונלי)</label>
-                                    <input type="text" placeholder="7 ספרות" autocomplete="new-password">
+                                    <input type="text" id="chk-zip" placeholder="7 ספרות">
                                 </div>
                             </div>
                         </div>
@@ -808,9 +759,9 @@
                         <div class="shipping-options">
                             <label class="shipping-option">
                                 <div class="shipping-info">
-                                    <input type="radio" name="shipping" value="0" checked onchange="updateShipping(0)">
+                                    <input type="radio" name="shipping" value="0" data-method="pickup_point" checked onchange="updateShipping(0, 'pickup_point')">
                                     <div class="shipping-text">
-                                        <strong>נקודת איסוף (Boxit)</strong>
+                                        <strong>נקודת איסוף (Boxit / לוקר קרוב)</strong>
                                         <span>הגעה תוך 3-5 ימי עסקים</span>
                                     </div>
                                 </div>
@@ -818,7 +769,7 @@
                             </label>
                             <label class="shipping-option">
                                 <div class="shipping-info">
-                                    <input type="radio" name="shipping" value="35" onchange="updateShipping(35)">
+                                    <input type="radio" name="shipping" value="35" data-method="home_courier" onchange="updateShipping(35, 'home_courier')">
                                     <div class="shipping-text">
                                         <strong>שליח עד הבית (Express VIP)</strong>
                                         <span>הגעה מהירה תוך 1-3 ימי עסקים</span>
@@ -829,36 +780,28 @@
                         </div>
                     </div>
 
-                    <!-- שורה תחתונה: פרטי כרטיס אשראי -->
+                    <!-- שורה תחתונה: מעבר לסליקה חיצונית מאובטחת + הערות להזמנה -->
                     <div class="credit-card-box">
                         <h3 class="form-section-title" style="margin-bottom: 8px;">
-                            <span><i class="fa-regular fa-credit-card"></i> אמצעי תשלום מאובטח</span>
+                            <span><i class="fa-solid fa-shield-halved"></i> סליקה חיצונית מאובטחת</span>
                             <div class="cc-logos">
-                                <span class="cc-badge">VISA</span>
-                                <span class="cc-badge">MasterCard</span>
-                                <span class="cc-badge">SSL 256-BIT</span>
+                                <span class="cc-badge">VISA / MasterCard</span>
+                                <span class="cc-badge">Bit</span>
+                                <span class="cc-badge">Apple / Google Pay</span>
+                                <span class="cc-badge">PCI-DSS</span>
                             </div>
                         </h3>
-                        <div class="cc-grid-row">
-                            <div class="input-group">
-                                <label>מספר כרטיס אשראי</label>
-                                <input type="text" placeholder="XXXX XXXX XXXX XXXX" dir="ltr" style="text-align: center; letter-spacing: 1.5px;" autocomplete="off">
+                        <div class="external-gateway-row">
+                            <div class="gateway-notice-pill">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                <div class="gateway-notice-text">
+                                    <strong>התשלום מתבצע בדף סליקה חיצוני מוצפן</strong>
+                                    בלחיצה על כפתור התשלום תועברו לדף התשלום המאובטח להשלמת העסקה וקבלת חשבונית מס/קבלה למייל.
+                                </div>
                             </div>
                             <div class="input-group">
-                                <label>תוקף (MM/YY)</label>
-                                <input type="text" placeholder="12/28" dir="ltr" style="text-align: center;" autocomplete="off">
-                            </div>
-                            <div class="input-group">
-                                <label>CVV</label>
-                                <input type="text" placeholder="123" dir="ltr" style="text-align: center;" maxlength="3" autocomplete="off">
-                            </div>
-                            <div class="input-group">
-                                <label>שם בעל הכרטיס</label>
-                                <input type="text" id="chk-ccname" placeholder="ישראל ישראלי" autocomplete="off">
-                            </div>
-                            <div class="input-group">
-                                <label>ת.ז בעל הכרטיס</label>
-                                <input type="text" placeholder="9 ספרות" dir="ltr" style="text-align: center;" maxlength="9" autocomplete="off">
+                                <label>הערות להזמנה / לשליח (אופציונלי)</label>
+                                <input type="text" id="chk-notes" placeholder="קוד לבניין, מתנה ליום הולדת וכו׳...">
                             </div>
                         </div>
                     </div>
@@ -888,13 +831,15 @@
                         <span id="calc-total" style="color: #D4AF37;">0.00 ₪</span>
                     </div>
                     
-                    <button class="pay-btn" id="pay-now-btn" onclick="processPayment()">
-                        <i class="fa-solid fa-lock"></i> שלם עכשיו בביטחון
+                    <button type="button" class="pay-btn" id="pay-now-btn" onclick="startExternalPaymentFlow()">
+                        <i class="fa-solid fa-lock"></i> המשך לדף תשלום מאובטח
                     </button>
+
+                    <div id="checkoutStatusMsg" class="checkout-status-msg"></div>
                     
                     <div class="secure-badge">
                         <i class="fa-solid fa-shield-halved"></i>
-                        הרכישה מוצפנת ומאובטחת בתקן SSL מחמיר
+                        שמירת הזמנה מוצפנת ומעבר לסליקה בתקן PCI-DSS
                     </div>
                 </div>
             </div>
@@ -905,18 +850,18 @@
     <!-- 3. פוטר תחתון קבוע -->
     <div id="ticker-placeholder"></div>
 
-    <!-- מודאל הצלחה יוקרתי -->
+    <!-- מודאל הצלחה / עדכון סטטוס הזמנה -->
     <div class="success-overlay" id="successOverlay">
         <div class="success-modal">
-            <div class="success-icon">
+            <div class="success-icon" id="modalStatusIcon">
                 <i class="fa-solid fa-check"></i>
             </div>
-            <h2 class="success-title">התשלום בוצע בהצלחה!</h2>
-            <p class="success-desc">תודה שקנית בסוליבי ספורט VIP.<br>מספר ההזמנה וקבלה נשלחו אליך למייל.</p>
+            <h2 class="success-title" id="modalStatusTitle">ההזמנה נקלטה בהצלחה!</h2>
+            <p class="success-desc" id="modalStatusDesc">תודה שקנית בסוליבי ספורט VIP.<br>מספר ההזמנה וקבלה נשלחו אליך למייל.</p>
             <div class="loader-bar">
                 <div class="loader-progress" id="loaderProgress"></div>
             </div>
-            <p style="font-size: 11.5px; color: #94a3b8; margin-top: 12px;">מעביר אותך חזרה לחנות...</p>
+            <p id="modalRedirectHint" style="font-size: 11.5px; color: #94a3b8; margin-top: 12px;">מעביר אותך חזרה לדף הבית...</p>
         </div>
     </div>
 
@@ -925,26 +870,66 @@
         fetch('header.html').then(res => res.text()).then(data => document.getElementById('header-placeholder').innerHTML = data);
         fetch('ticker.html').then(res => res.text()).then(data => document.getElementById('ticker-placeholder').innerHTML = data);
 
-        let subtotal = 0;
-        let shippingCost = 0;
+        window.solibiCheckoutState = {
+            subtotal: 0,
+            shippingCost: 0,
+            shippingMethod: 'pickup_point',
+            cart: []
+        };
+
+        function getUnifiedCheckoutCart() {
+            try {
+                const c1 = JSON.parse(localStorage.getItem('solibiCart') || '[]');
+                const c2 = JSON.parse(localStorage.getItem('solibi_cart') || '[]');
+                const raw = c1.length ? c1 : c2;
+                return raw.map(item => ({
+                    name: item.name || item.title || 'מארז מיסטרי סוליבי',
+                    price: Number(item.price) || 0,
+                    qty: Number(item.qty || item.quantity || 1),
+                    img: item.img || item.image || 'images/soccerwe-mistery-pack.jpg.png'
+                }));
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function clearUnifiedCart() {
+            localStorage.removeItem('solibiCart');
+            localStorage.removeItem('solibi_cart');
+        }
 
         function loadOrderData() {
-            let cart = JSON.parse(localStorage.getItem('solibiCart')) || [];
+            // בדיקה אם הלקוח חזר הרגע מדף הסליקה החיצוני לאחר תשלום מוצלח
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('payment') === 'success') {
+                const orderNum = params.get('order') || '';
+                clearUnifiedCart();
+                showOverlaySuccess(
+                    'התשלום הושלם בהצלחה!',
+                    `תודה שקנית בסוליבי ספורט VIP!${orderNum ? '<br><strong>מספר הזמנה: ' + orderNum + '</strong>' : ''}<br>חשבונית מס/קבלה ופרטי משלוח נשלחו למייל שלך.`,
+                    true
+                );
+                return;
+            }
+
+            const cart = getUnifiedCheckoutCart();
+            window.solibiCheckoutState.cart = cart;
+
             const list = document.getElementById('checkout-items-list');
             const payBtn = document.getElementById('pay-now-btn');
             list.innerHTML = '';
-            subtotal = 0;
+            let subtotal = 0;
             
-            // אם העגלה ריקה - מציג הודעה יוקרתית בתוך הקובייה במקום להקפיץ alert לבן של הדפדפן
             if (cart.length === 0) {
                 list.innerHTML = `
                     <div class="empty-checkout-notice">
                         <i class="fa-solid fa-bag-shopping"></i>
-                        <p>עגלת הקניות שלך ריקה כרגע.<br>הוסף מוצרים מהקטלוג כדי להשלים הזמנה.</p>
-                        <a href="catalog.html"><i class="fa-solid fa-layer-group"></i> מעבר לקטלוג המוצרים</a>
+                        <p>עגלת הקניות שלך ריקה כרגע.<br>בחר מארז מיסטרי קלפים ומדבקות כדי להשלים הזמנה.</p>
+                        <a href="index.html"><i class="fa-solid fa-box-open"></i> חזרה לדף הבית</a>
                     </div>
                 `;
                 payBtn.disabled = true;
+                window.solibiCheckoutState.subtotal = 0;
                 updateTotals();
                 return;
             }
@@ -953,9 +938,9 @@
             
             cart.forEach(item => {
                 subtotal += (item.price * item.qty);
-                let imageHTML = item.img && item.img.includes('<svg')
+                const imageHTML = item.img && item.img.includes('<svg')
                     ? item.img
-                    : `<img src="${item.img || 'images/soccerwe-mistery-pack.jpg.png'}" alt="${item.name}" onerror="this.src='images/soccerwe-mistery-pack.jpg.png'">`;
+                    : `<img src="${item.img}" alt="${item.name}" onerror="this.src='images/soccerwe-mistery-pack.jpg.png'">`;
 
                 list.innerHTML += `
                     <div class="mini-item">
@@ -969,63 +954,204 @@
                 `;
             });
 
+            window.solibiCheckoutState.subtotal = subtotal;
             updateTotals();
         }
 
-        function updateShipping(cost) {
-            shippingCost = cost;
+        function updateShipping(cost, methodKey) {
+            window.solibiCheckoutState.shippingCost = Number(cost) || 0;
+            window.solibiCheckoutState.shippingMethod = methodKey || 'pickup_point';
             updateTotals();
         }
 
         function updateTotals() {
-            document.getElementById('calc-subtotal').innerText = subtotal.toFixed(2) + ' ₪';
-            document.getElementById('calc-shipping').innerText = shippingCost === 0 ? 'חינם!' : shippingCost.toFixed(2) + ' ₪';
-            document.getElementById('calc-total').innerText = (subtotal + shippingCost).toFixed(2) + ' ₪';
+            const sub = window.solibiCheckoutState.subtotal;
+            const ship = window.solibiCheckoutState.shippingCost;
+            document.getElementById('calc-subtotal').innerText = sub.toFixed(2) + ' ₪';
+            document.getElementById('calc-shipping').innerText = ship === 0 ? 'חינם!' : ship.toFixed(2) + ' ₪';
+            document.getElementById('calc-total').innerText = (sub + ship).toFixed(2) + ' ₪';
         }
 
-        function processPayment() {
-            let cart = JSON.parse(localStorage.getItem('solibiCart')) || [];
-            if (cart.length === 0) return;
-
+        function showOverlaySuccess(title, htmlDesc, redirectHome) {
             const overlay = document.getElementById('successOverlay');
+            document.getElementById('modalStatusTitle').textContent = title;
+            document.getElementById('modalStatusDesc').innerHTML = htmlDesc;
             overlay.classList.add('active');
-            
-            setTimeout(() => {
-                document.getElementById('loaderProgress').style.width = '100%';
-            }, 100);
 
-            setTimeout(() => {
-                localStorage.removeItem('solibiCart');
-                window.location.href = 'index.html'; 
-            }, 3000);
+            if (redirectHome) {
+                setTimeout(() => {
+                    document.getElementById('loaderProgress').style.width = '100%';
+                }, 100);
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 3200);
+            }
         }
 
         window.onload = loadOrderData;
     </script>
 
-    <!-- מילוי אוטומטי של קופה מהירה לחברי מועדון מ-Supabase -->
+    <!-- =========================================================================
+         חיבור ההזמנה ל-Supabase + הפקת קישור לתשלום חיצוני (Morning / ספק סליקה)
+         ========================================================================= -->
     <script type="module">
-        import { supabase } from './supabaseClient.js';
+        let supabaseClient = null;
+        try {
+            const mod = await import('./supabaseClient.js');
+            supabaseClient = mod.supabase || mod.default || null;
+        } catch (err) {
+            console.warn('supabaseClient.js not loaded yet:', err);
+        }
 
+        // מילוי אוטומטי אם קיים משתמש מחובר (שמור גם להשקת האזור האישי בעתיד)
         async function prefillFastCheckout() {
+            if (!supabaseClient) return;
             try {
-                const { data: { user } } = await supabase.auth.getUser();
+                const { data: { user } } = await supabaseClient.auth.getUser();
                 if (user) {
                     const fullName = user.user_metadata?.display_name || '';
                     const parts = fullName.split(' ');
                     if (parts[0]) document.getElementById('chk-fname').value = parts[0];
                     if (parts.length > 1) document.getElementById('chk-lname').value = parts.slice(1).join(' ');
-                    if (fullName) document.getElementById('chk-ccname').value = fullName;
                     if (user.email) document.getElementById('chk-email').value = user.email;
                     if (user.user_metadata?.phone) document.getElementById('chk-phone').value = user.user_metadata.phone;
                     if (user.user_metadata?.city) document.getElementById('chk-city').value = user.user_metadata.city;
                     if (user.user_metadata?.address) document.getElementById('chk-address').value = user.user_metadata.address;
                 }
-            } catch (e) {
-                console.log('Guest checkout mode');
-            }
+            } catch (e) {}
         }
         prefillFastCheckout();
+
+        function showCheckoutError(msg) {
+            const el = document.getElementById('checkoutStatusMsg');
+            if (!el) return;
+            el.textContent = msg;
+            el.style.display = 'block';
+        }
+
+        function clearCheckoutError() {
+            const el = document.getElementById('checkoutStatusMsg');
+            if (el) el.style.display = 'none';
+            document.querySelectorAll('.input-error').forEach(inp => inp.classList.remove('input-error'));
+        }
+
+        // הפונקציה הראשית: בדיקת פרטים -> שמירת הזמנה ב-Supabase -> קבלת קישור סליקה חיצוני ומעבר אליו
+        window.startExternalPaymentFlow = async function () {
+            clearCheckoutError();
+
+            const state = window.solibiCheckoutState;
+            if (!state.cart || state.cart.length === 0) return;
+
+            const requiredIds = ['chk-fname', 'chk-lname', 'chk-email', 'chk-phone', 'chk-city', 'chk-address'];
+            let hasMissing = false;
+
+            requiredIds.forEach(id => {
+                const inp = document.getElementById(id);
+                if (!inp || !inp.value.trim()) {
+                    if (inp) inp.classList.add('input-error');
+                    hasMissing = true;
+                }
+            });
+
+            if (hasMissing) {
+                showCheckoutError('נא למלא את כל שדות החובה המסומנים ב-* לפני המעבר לתשלום.');
+                return;
+            }
+
+            const emailVal = document.getElementById('chk-email').value.trim();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+                document.getElementById('chk-email').classList.add('input-error');
+                showCheckoutError('נא להזין כתובת דואר אלקטרוני תקינה לקבלת החשבונית.');
+                return;
+            }
+
+            const payBtn = document.getElementById('pay-now-btn');
+            const originalBtnHtml = payBtn.innerHTML;
+            payBtn.disabled = true;
+            payBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> יוצר הזמנה ומכין דף תשלום...';
+
+            const orderNumber = 'SLB-' + Date.now().toString().slice(-6);
+            const totalAmount = Number((state.subtotal + state.shippingCost).toFixed(2));
+
+            const orderPayload = {
+                order_number: orderNumber,
+                customer_first_name: document.getElementById('chk-fname').value.trim(),
+                customer_last_name: document.getElementById('chk-lname').value.trim(),
+                customer_email: emailVal,
+                customer_phone: document.getElementById('chk-phone').value.trim(),
+                shipping_city: document.getElementById('chk-city').value.trim(),
+                shipping_address: document.getElementById('chk-address').value.trim(),
+                shipping_apartment: document.getElementById('chk-apt').value.trim() || null,
+                shipping_zip: document.getElementById('chk-zip').value.trim() || null,
+                shipping_method: state.shippingMethod,
+                shipping_cost: state.shippingCost,
+                subtotal_amount: state.subtotal,
+                total_amount: totalAmount,
+                items: state.cart,
+                customer_notes: document.getElementById('chk-notes').value.trim() || null,
+                payment_provider: 'morning',
+                payment_status: 'pending_payment'
+            };
+
+            let savedOrderId = null;
+
+            // 1. שמירת ההזמנה בטבלת orders ב-Supabase
+            if (supabaseClient) {
+                try {
+                    const { data: insertedOrder, error: dbErr } = await supabaseClient
+                        .from('orders')
+                        .insert([orderPayload])
+                        .select('id, order_number')
+                        .single();
+
+                    if (dbErr) {
+                        console.warn('Supabase order insert warning:', dbErr.message);
+                    } else if (insertedOrder) {
+                        savedOrderId = insertedOrder.id;
+                    }
+                } catch (e) {
+                    console.warn('Supabase insert error:', e);
+                }
+
+                // 2. קריאה ל-Edge Function ב-Supabase שמפיקה קישור תשלום ב-Morning (או כל ספק סליקה)
+                try {
+                    const successReturnUrl = `${window.location.origin}${window.location.pathname}?payment=success&order=${encodeURIComponent(orderNumber)}`;
+                    const cancelReturnUrl = `${window.location.origin}${window.location.pathname}?payment=cancelled&order=${encodeURIComponent(orderNumber)}`;
+
+                    const { data: paymentRes, error: fnErr } = await supabaseClient.functions.invoke('create-payment-link', {
+                        body: {
+                            orderId: savedOrderId,
+                            orderNumber: orderNumber,
+                            order: orderPayload,
+                            successUrl: successReturnUrl,
+                            cancelUrl: cancelReturnUrl
+                        }
+                    });
+
+                    if (!fnErr && paymentRes && paymentRes.paymentUrl) {
+                        // מעבר אוטומטי לקישור התשלום החיצוני של חברת הסליקה!
+                        window.location.href = paymentRes.paymentUrl;
+                        return;
+                    }
+                } catch (fnException) {
+                    console.info('External payment Edge Function not deployed yet:', fnException);
+                }
+            }
+
+            // 3. מצב פיתוח (עד שתזין את מפתחות ה-API של Morning בפונקציית השרת)
+            payBtn.disabled = false;
+            payBtn.innerHTML = originalBtnHtml;
+
+            const overlay = document.getElementById('successOverlay');
+            document.getElementById('modalStatusIcon').innerHTML = '<i class="fa-solid fa-link"></i>';
+            document.getElementById('modalStatusTitle').textContent = `הזמנה ${orderNumber} נשמרה!`;
+            document.getElementById('modalStatusDesc').innerHTML =
+                `פרטי ההזמנה נקלטו בתשתית (${totalAmount.toFixed(2)} ₪).<br>` +
+                `ברגע שנחבר את מפתח ה-API של <strong>Morning / חברת הסליקה</strong> ב-Supabase, הלקוח יועבר מכאן אוטומטית לדף התשלום החיצוני.`;
+            document.getElementById('modalRedirectHint').innerHTML =
+                `<button type="button" onclick="document.getElementById('successOverlay').classList.remove('active')" style="margin-top:6px; background:#D4AF37; color:#0b0c10; border:none; padding:8px 20px; border-radius:8px; font-family:'Rubik',sans-serif; font-weight:900; cursor:pointer;">סגירה וחזרה לקופה</button>`;
+            overlay.classList.add('active');
+        };
     </script>
     <script src="search.js"></script>
     <script type="module" src="auth.js"></script>

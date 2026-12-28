@@ -429,7 +429,7 @@
             gap: 5px;
         }
 
-        /* תגית הטבת מועדון בתוך סיכום ההזמנה */
+        /* תגית מידע בתוך סיכום ההזמנה */
         .vip-cart-perk {
             background: rgba(212, 175, 55, 0.1);
             border: 1px solid rgba(212, 175, 55, 0.35);
@@ -521,7 +521,7 @@
            ========================================= */
         @media (min-width: 1100px) {
             .cart-glass-box {
-                zoom: 1.15; /* מגדיל את כל הקובייה והתוכן שבה ב-15% באותה פרופורציה בדיוק */
+                zoom: 1.15;
                 max-width: 1180px !important;
                 max-height: 555px !important;
             }
@@ -570,9 +570,9 @@
                         <i class="fa-solid fa-cart-shopping"></i>
                     </div>
                     <h2>העגלה שלך ריקה כרגע...</h2>
-                    <p>עדיין לא בחרת מארזי מיסטרי, קלפים או מוצרי אספנות. הקטלוג שלנו מחכה לך!</p>
+                    <p>עדיין לא בחרת מארז מיסטרי קלפים ומדבקות. חזור לדף הבית ובחר את המארז שלך!</p>
                     <div class="empty-cart-actions">
-                        <a href="catalog.html"><i class="fa-solid fa-layer-group"></i> מעבר לקטלוג המוצרים</a>
+                        <a href="index.html"><i class="fa-solid fa-box-open"></i> חזרה לדף הבית ולמארזי המיסטרי</a>
                     </div>
                 </div>
             </div>
@@ -591,12 +591,12 @@
                             <strong id="items-count" style="color: #fff;">0</strong>
                         </div>
                         <div class="summary-row">
-                            <span>משלוח מהיר:</span>
+                            <span>משלוח לנקודת איסוף:</span>
                             <span class="free-shipping"><i class="fa-solid fa-truck-fast"></i> חינם!</span>
                         </div>
                         <div class="vip-cart-perk">
                             <i class="fa-solid fa-crown"></i>
-                            <span>חברי <strong>מועדון סוליבי VIP</strong> נהנים מ-10% הנחה קבועה ומצבירת נקודות בכל הזמנה!</span>
+                            <span><strong>מועדון סוליבי VIP (ייפתח בקרוב):</strong> צבירת נקודות והטבות בלעדיות לחברי המועדון בכל הזמנה!</span>
                         </div>
                     </div>
                 </div>
@@ -607,10 +607,10 @@
                         <span id="total-price">0.00 ₪</span>
                     </div>
                     <button class="checkout-btn" id="checkout-btn" onclick="goToCheckout()">
-                        המשך לתשלום מאובטח <i class="fa-solid fa-lock"></i>
+                        המשך לפרטי משלוח ותשלום <i class="fa-solid fa-lock"></i>
                     </button>
                     <div class="secure-checkout-seal">
-                        <i class="fa-solid fa-shield-halved"></i> רכישה מוצפנת ומאובטחת | סוליבי ספורט VIP
+                        <i class="fa-solid fa-shield-halved"></i> מעבר מאובטח לסליקה חיצונית | סוליבי ספורט VIP
                     </div>
                 </div>
             </div>
@@ -622,14 +622,52 @@
     <div id="ticker-placeholder"></div>
 
     <script>
+        /* פונקציות אחידות לקריאה ושמירה מסונכרנת של העגלה בכל האתר */
+        function getUnifiedCart() {
+            try {
+                const c1 = JSON.parse(localStorage.getItem('solibiCart') || '[]');
+                const c2 = JSON.parse(localStorage.getItem('solibi_cart') || '[]');
+                const raw = c1.length ? c1 : c2;
+                return raw.map(item => ({
+                    name: item.name || item.title || 'מארז מיסטרי סוליבי',
+                    title: item.title || item.name || 'מארז מיסטרי סוליבי',
+                    price: Number(item.price) || 0,
+                    qty: Number(item.qty || item.quantity || 1),
+                    quantity: Number(item.qty || item.quantity || 1),
+                    img: item.img || item.image || 'images/soccerwe-mistery-pack.jpg.png',
+                    image: item.image || item.img || 'images/soccerwe-mistery-pack.jpg.png'
+                }));
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveUnifiedCart(cartArray) {
+            const normalized = cartArray.map(item => ({
+                ...item,
+                qty: Number(item.qty || item.quantity || 1),
+                quantity: Number(item.qty || item.quantity || 1),
+                img: item.img || item.image || 'images/soccerwe-mistery-pack.jpg.png',
+                image: item.image || item.img || 'images/soccerwe-mistery-pack.jpg.png'
+            }));
+            const serialized = JSON.stringify(normalized);
+            localStorage.setItem('solibiCart', serialized);
+            localStorage.setItem('solibi_cart', serialized);
+        }
+
         fetch('header.html').then(res => res.text()).then(data => {
             document.getElementById('header-placeholder').innerHTML = data;
-            if(typeof updateCartBadge === 'function') updateCartBadge();
+            updateCartBadge();
         });
-        fetch('ticker.html').then(res => res.text()).then(data => document.getElementById('ticker-placeholder').innerHTML = data);
+        fetch('ticker.html').then(res => res.text()).then(data => {
+            document.getElementById('ticker-placeholder').innerHTML = data;
+        });
 
         function renderCart() {
-            let cart = JSON.parse(localStorage.getItem('solibiCart')) || [];
+            const cart = getUnifiedCart();
+            // מוודא שהמבנה האחיד שמור בשני המפתחות
+            saveUnifiedCart(cart);
+
             const list = document.getElementById('cart-items-list');
             const emptyMsg = document.getElementById('empty-msg');
             const checkoutBtn = document.getElementById('checkout-btn');
@@ -651,7 +689,9 @@
                 cart.forEach((item, index) => {
                     totalItems += item.qty;
                     totalPrice += (item.price * item.qty);
-                    let imageHTML = item.img && item.img.includes('<svg') ? item.img : `<img src="${item.img}" alt="${item.name}" onerror="this.src='images/soccerwe-mistery-pack.jpg.png'">`;
+                    const imageHTML = item.img && item.img.includes('<svg')
+                        ? item.img
+                        : `<img src="${item.img}" alt="${item.name}" onerror="this.src='images/soccerwe-mistery-pack.jpg.png'">`;
 
                     list.innerHTML += `
                         <div class="cart-item">
@@ -680,30 +720,31 @@
         }
 
         function updateItemQuantity(index, change) {
-            let cart = JSON.parse(localStorage.getItem('solibiCart')) || [];
+            const cart = getUnifiedCart();
             if (cart[index]) {
                 cart[index].qty += change;
+                cart[index].quantity = cart[index].qty;
                 if (cart[index].qty <= 0) cart.splice(index, 1);
-                localStorage.setItem('solibiCart', JSON.stringify(cart));
+                saveUnifiedCart(cart);
                 renderCart();
             }
         }
 
         function removeFromCart(index) {
-            let cart = JSON.parse(localStorage.getItem('solibiCart')) || [];
+            const cart = getUnifiedCart();
             cart.splice(index, 1);
-            localStorage.setItem('solibiCart', JSON.stringify(cart));
+            saveUnifiedCart(cart);
             renderCart();
         }
 
         function goToCheckout() {
-            let cart = JSON.parse(localStorage.getItem('solibiCart')) || [];
+            const cart = getUnifiedCart();
             if (cart.length > 0) window.location.href = 'checkout.html';
         }
         
         function updateCartBadge() {
-            let cart = JSON.parse(localStorage.getItem('solibiCart')) || [];
-            let totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const cart = getUnifiedCart();
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
             const headerLinks = document.querySelectorAll('.main-nav a, .header-center a, .header-actions button');
             headerLinks.forEach(link => {
                 if (link.innerText.includes('עגלה') || link.classList.contains('cart-btn')) {
@@ -716,11 +757,14 @@
                             link.appendChild(badge);
                         }
                         badge.innerText = totalQty;
-                        badge.style.display = 'flex';
-                    } else if (badge) { badge.style.display = 'none'; }
+                        badge.style.display = 'inline-flex';
+                    } else if (badge) {
+                        badge.style.display = 'none';
+                    }
                 }
             });
         }
+
         window.onload = renderCart;
     </script>
     <script src="search.js"></script>

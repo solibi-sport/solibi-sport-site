@@ -51,7 +51,7 @@
             margin: 0 auto 70px auto !important;
         }
 
-        /* רשת 3 קוביות מופרדות לחלוטין */
+        /* רשת קוביות מופרדות לחלוטין */
         .solibi-cards-grid {
             display: grid !important;
             grid-template-columns: repeat(3, 1fr) !important;
@@ -93,6 +93,42 @@
             font-weight: 800 !important;
             padding: 5px 14px !important;
             border-radius: 30px !important;
+        }
+
+        /* תווית "בקרוב" אדומה ובולטת על הקוביות העתידיות ומועדון האספנים */
+        .soon-red-ribbon {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 12;
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 900;
+            padding: 5px 14px;
+            border-radius: 30px;
+            border: 1.5px solid rgba(255, 220, 220, 0.85);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8), 0 0 16px rgba(239, 68, 68, 0.65);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.4px;
+            pointer-events: none;
+        }
+
+        .solibi-card.is-coming-soon .solibi-card-img-wrap img {
+            opacity: 0.82;
+        }
+
+        .solibi-feature-box.vip-soon-locked {
+            cursor: pointer;
+        }
+
+        .solibi-feature-box.vip-soon-locked .soon-red-ribbon {
+            top: 20px;
+            left: 22px;
+            font-size: 12.5px;
+            padding: 6px 16px;
         }
 
         /* אזור התמונה במרכז - גדול וברור */
@@ -176,11 +212,24 @@
             background: #D4AF37 !important;
             color: #0b0c10 !important;
         }
+
+        /* כפתור פנימי אדום-עדין לקוביות ה"בקרוב" */
+        .solibi-card.is-coming-soon .cube-cta {
+            background: rgba(239, 68, 68, 0.14) !important;
+            color: #fca5a5 !important;
+            border-color: rgba(239, 68, 68, 0.45) !important;
+        }
+        .solibi-card.is-coming-soon:hover .cube-cta {
+            background: #ef4444 !important;
+            color: #ffffff !important;
+            border-color: #fca5a5 !important;
+        }
+
         /* הגדלת המרווח מתחת לכל אזור הקטגוריות לפני הפוטר */
         .featured-categories-section {
             max-width: 1420px !important;
             width: 94% !important;
-            margin: 0 auto 140px auto !important; /* היה 80px - הוגדל כדי להרחיק מהפוטר */
+            margin: 0 auto 140px auto !important;
         }
 
         /* הגדלת המרחק בין קוביות המוצרים לקו ההפרדה ולקוביות התחתונות */
@@ -188,9 +237,9 @@
             position: relative;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 120px; /* היה 38px - מרווח גדול יותר בין ימין לשמאל */
-            margin-top: 180px; /* היה 75px - מרחיק את קו ההפרדה מקוביות המוצרים */
-            padding-top: 150px; /* היה 65px - מרחיק את 2 הקוביות התחתונות מקו ההפרדה */
+            gap: 120px;
+            margin-top: 180px;
+            padding-top: 150px;
             width: 100%;
         }
 
@@ -341,6 +390,7 @@
             font-size: 14px;
             outline: none;
             transition: all 0.3s ease;
+            cursor: pointer;
         }
 
         .vip-input:focus {
@@ -435,7 +485,8 @@
             line-height: 1.45;
             margin: 0;
         }
-/* במת אור מוזהבת מתחת למוצר */
+
+        /* במת אור מוזהבת מתחת למוצר */
         .slide-center-img {
             position: relative;
         }
@@ -462,7 +513,7 @@
             100% { transform: translateY(-8px) scale(1.15); opacity: 1; }
         }
 
-       /* רקע כהה, חלק ונקי לחלוטין ללא עכירות בפינות */
+        /* רקע כהה, חלק ונקי לחלוטין ללא עכירות בפינות */
         .full-hero-slider {
             background: radial-gradient(circle at 50% 55%, #161922 0%, #0b0d13 75%, #07080c 100%) !important;
         }
@@ -473,69 +524,69 @@
         }
 
         /* ==========================================================================
-   שלב 2: הקטנת ההירו משמעותית (300px) עם התאמה מושלמת של כל התוכן
-   ========================================================================== */
-@media screen and (min-width: 769px) {
+           שלב 2: הקטנת ההירו משמעותית (300px) עם התאמה מושלמת של כל התוכן
+           ========================================================================== */
+        @media screen and (min-width: 769px) {
 
-    /* 1. הקטנת גובה ההירו מ-465px ל-300px + גימור שחור מבריק */
-    html body .full-hero-slider {
-        height: 300px !important;
-        background:
-            radial-gradient(ellipse 55% 45% at 50% 0%, rgba(245, 215, 110, 0.12) 0%, transparent 70%),
-            radial-gradient(circle at 50% 55%, #171920 0%, #0b0c10 72%, #060709 100%) !important;
-        border-bottom: 1.5px solid rgba(245, 215, 110, 0.7) !important;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-    }
+            /* 1. הקטנת גובה ההירו מ-465px ל-300px + גימור שחור מבריק */
+            html body .full-hero-slider {
+                height: 300px !important;
+                background:
+                    radial-gradient(ellipse 55% 45% at 50% 0%, rgba(245, 215, 110, 0.12) 0%, transparent 70%),
+                    radial-gradient(circle at 50% 55%, #171920 0%, #0b0c10 72%, #060709 100%) !important;
+                border-bottom: 1.5px solid rgba(245, 215, 110, 0.7) !important;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+            }
 
-    /* 2. התאמת גודל התמונה במרכז ובמת האור שמתחתיה */
-    html body .slide-center-img {
-        height: 76% !important;
-        max-width: 50% !important;
-    }
+            /* 2. התאמת גודל התמונה במרכז ובמת האור שמתחתיה */
+            html body .slide-center-img {
+                height: 76% !important;
+                max-width: 50% !important;
+            }
 
-    html body .slide-center-img img {
-        max-height: 195px !important;
-        transform: scale(1) !important; /* מבטל את ה-scale(1.15) שחרג בגובה החדש */
-    }
+            html body .slide-center-img img {
+                max-height: 195px !important;
+                transform: scale(1) !important;
+            }
 
-    html body .slide-center-img::after {
-        bottom: -18px !important;
-        width: 175px !important;
-        height: 20px !important;
-    }
+            html body .slide-center-img::after {
+                bottom: -18px !important;
+                width: 175px !important;
+                height: 20px !important;
+            }
 
-    /* 3. הקטנה פרופורציונלית של כיתוב הרקע ("מיסטרי בוקס") */
-    html body .hero-slide .bg-text {
-        font-size: 7.2vw !important;
-        top: 48% !important;
-    }
+            /* 3. הקטנה פרופורציונלית של כיתוב הרקע ("מיסטרי בוקס") */
+            html body .hero-slide .bg-text {
+                font-size: 7.2vw !important;
+                top: 48% !important;
+            }
 
-    /* 4. הידוק השורה התחתונה (מחיר + כפתור הוסף לעגלה) */
-    html body .slide-bottom-info {
-        bottom: 18px !important;
-        padding: 0 60px !important;
-    }
+            /* 4. הידוק השורה התחתונה (מחיר + כפתור הוסף לעגלה) */
+            html body .slide-bottom-info {
+                bottom: 18px !important;
+                padding: 0 60px !important;
+            }
 
-    html body .price-side {
-        font-size: 32px !important;
-    }
+            html body .price-side {
+                font-size: 30px !important;
+            }
 
-    html body .btn-solid-gold {
-        padding: 10px 22px !important;
-        font-size: 14px !important;
-        border-radius: 9px !important;
-    }
+            html body .btn-solid-gold {
+                padding: 10px 22px !important;
+                font-size: 14px !important;
+                border-radius: 9px !important;
+            }
 
-    /* 5. חצי הניווט בצדדים - מעט עדינים יותר בהתאם לגובה החדש */
-    html body .hero-nav-btn {
-        width: 42px !important;
-        height: 42px !important;
-        font-size: 17px !important;
-        border-radius: 10px !important;
-    }
-}
+            /* 5. חצי הניווט בצדדים - מעט עדינים יותר בהתאם לגובה החדש */
+            html body .hero-nav-btn {
+                width: 42px !important;
+                height: 42px !important;
+                font-size: 17px !important;
+                border-radius: 10px !important;
+            }
+        }
 
-/* שלב 4: סידור 4 קוביות מיסטרי בשורה והקטנה קלה ופרופורציונלית (למחשב בלבד) */
+        /* שלב 4: סידור 4 קוביות מיסטרי בשורה והקטנה קלה ופרופורציונלית (למחשב בלבד) */
         @media screen and (min-width: 769px) {
             html body #cat-mystery.solibi-cards-grid,
             html body .solibi-cards-grid {
@@ -544,7 +595,7 @@
             }
 
             html body .solibi-card {
-                height: 335px !important; /* הוקטן מ-390px */
+                height: 335px !important;
                 padding: 16px !important;
                 border-radius: 16px !important;
             }
@@ -559,7 +610,7 @@
             }
 
             html body .solibi-card-img-wrap img {
-                max-height: 135px !important; /* הוקטן מ-170px */
+                max-height: 135px !important;
             }
 
             html body .solibi-card-info {
@@ -725,7 +776,7 @@
             margin: 0;
         }
 
-        /* בחירת מידות והחרגת קבוצה (לחולצות ולמגה) */
+        /* בחירת מידות והחרגת קבוצה (לחולצות ולמגה - שמור לעתיד) */
         .mm-kit-config-box {
             background: linear-gradient(145deg, #15171e 0%, #0b0c10 100%);
             border: 1px solid rgba(245, 215, 110, 0.45);
@@ -1043,14 +1094,12 @@
             opacity: 1;
             transform: translateY(0);
         }
-        
     </style>
-     <link rel="stylesheet" href="mobile-webapp.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="mobile-webapp.css" media="(max-width: 768px)">
 </head>
 <body>
 <div id="header-placeholder"></div>
     
-
     <!-- =========================================
          מרכז התוכן
          ========================================= -->
@@ -1059,43 +1108,42 @@
             
             <div id="view-home" class="spa-view active">
                 
-                <!-- ההירו הענקי -->
+                <!-- ההירו -->
                 <div class="full-hero-slider">
                     
                     <button class="hero-nav-btn prev-btn" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-right"></i></button>
                     <button class="hero-nav-btn next-btn" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-left"></i></button>
                     
                     <div class="hero-slides-wrapper">
-                        <!-- שקופית 1 -->
+                        <!-- שקופית 1: מחוברת ישירות למיסטרי קלפים ומדבקות -->
                         <div class="hero-slide active">
-                            <!-- טקסט שקוף ומרשים מאחור בעברית -->
                             <div class="bg-text">מיסטרי בוקס</div>
-                            <div class="slide-center-img">
-                                <img src="images/soccerwe-mistery-pack.jpg.png" alt="מיסטרי בוקס">
+                            <div class="slide-center-img" style="cursor:pointer;" onclick="openSolibiMysteryModal('cards')">
+                                <img src="images/soccerwe-mistery-pack.jpg.png" alt="מיסטרי קלפים ומדבקות">
                             </div>
                             <div class="slide-bottom-info">
-                                <div class="price-side">199.00 ₪</div>
+                                <div class="price-side">החל מ-49.90 ₪</div>
                                 <div class="action-side">
-                                    <button class="btn-solid-gold">הוסף לעגלה <i class="fa-solid fa-cart-plus"></i></button>
+                                    <button class="btn-solid-gold" onclick="openSolibiMysteryModal('cards')">
+                                        לבחירת מארז קלפים <i class="fa-solid fa-cart-plus"></i>
+                                    </button>
                                 </div>
                             </div>
-                        </div>
-
-                        
-                        
                         </div>
                     </div>
                 </div>
 
                 <div class="featured-categories-section">
                     
-                    <!-- 2 הכותרות בסימטריה באמצע עם קו זהב -->
+                    <!-- כותרת מוצרי מיסטרי -->
                     <div class="home-tabs-header">
-    <div class="home-tab-title active" style="cursor: default;">מוצרי מיסטרי</div>
-</div>
+                        <div class="home-tab-title active" style="cursor: default;">מוצרי מיסטרי</div>
+                    </div>
 
-                    <!-- 3 קוביות: מוצרי מיסטרי -->
+                    <!-- 4 קוביות המיסטרי (קלפים פעיל | חולצות, בובות ומגה במצב "בקרוב") -->
                     <div id="cat-mystery" class="solibi-cards-grid">
+                        
+                        <!-- 1. מיסטרי קלפים ומדבקות (פעיל וזמין לרכישה!) -->
                         <a href="javascript:void(0)" class="solibi-card" onclick="openSolibiMysteryModal('cards')">
                             <span class="cube-badge"><i class="fa-solid fa-fire"></i> הכי מבוקש</span>
                             <div class="solibi-card-img-wrap">
@@ -1111,7 +1159,9 @@
                             </div>
                         </a>
                         
-                        <a href="javascript:void(0)" class="solibi-card" onclick="openSolibiMysteryModal('kits')">
+                        <!-- 2. מיסטרי חולצות כדורגל (בקרוב) -->
+                        <a href="javascript:void(0)" class="solibi-card is-coming-soon" onclick="triggerComingSoonAlert('מיסטרי חולצות כדורגל', 'מארזי מיסטרי חולצות הכדורגל אינם זמינים כרגע וייפתחו בקרוב עם נחיתת מלאי חדש! בינתיים ניתן להזמין ממארזי מיסטרי קלפים ומדבקות.')">
+                            <span class="soon-red-ribbon"><i class="fa-solid fa-clock"></i> בקרוב</span>
                             <span class="cube-badge"><i class="fa-solid fa-crown"></i> מהדורת VIP</span>
                             <div class="solibi-card-img-wrap">
                                 <img src="images/soccerwe-mistery-pack.jpg.png" alt="מיסטרי חולצות">
@@ -1121,12 +1171,14 @@
                                 <p class="cube-subtext">חולצת מועדון או נבחרת בהפתעה</p>
                                 <div class="cube-bottom-row">
                                     <span class="cube-price">החל מ-89.90 ₪</span>
-                                    <span class="cube-cta">לבחירת מארז <i class="fa-solid fa-arrow-left"></i></span>
+                                    <span class="cube-cta">בקרוב באתר <i class="fa-solid fa-lock"></i></span>
                                 </div>
                             </div>
                         </a>
 
-                        <a href="javascript:void(0)" class="solibi-card" onclick="openSolibiMysteryModal('figures')">
+                        <!-- 3. מיסטרי בובות כדורגל (בקרוב) -->
+                        <a href="javascript:void(0)" class="solibi-card is-coming-soon" onclick="triggerComingSoonAlert('מיסטרי בובות כדורגל', 'מארזי בובות הפופ והמיניאטורות של כוכבי העל אינם זמינים כרגע וייפתחו בקרוב! בינתיים ניתן להזמין ממארזי מיסטרי קלפים ומדבקות.')">
+                            <span class="soon-red-ribbon"><i class="fa-solid fa-clock"></i> בקרוב</span>
                             <span class="cube-badge"><i class="fa-solid fa-star"></i> הפתעה מובטחת</span>
                             <div class="solibi-card-img-wrap">
                                 <img src="images/funko-pop-xavi-coach.jpg.png" alt="מיסטרי בובות" onerror="this.src='images/soccerwe-mistery-pack.jpg.png'">
@@ -1136,11 +1188,14 @@
                                 <p class="cube-subtext">בובות פופ ומיניאטורות של כוכבי העל</p>
                                 <div class="cube-bottom-row">
                                     <span class="cube-price">החל מ-19.90 ₪</span>
-                                    <span class="cube-cta">לבחירת מארז <i class="fa-solid fa-arrow-left"></i></span>
+                                    <span class="cube-cta">בקרוב באתר <i class="fa-solid fa-lock"></i></span>
                                 </div>
                             </div>
                         </a>
-                        <a href="javascript:void(0)" class="solibi-card" onclick="openSolibiMysteryModal('mega')">
+
+                        <!-- 4. מגה מיסטרי (בקרוב) -->
+                        <a href="javascript:void(0)" class="solibi-card is-coming-soon" onclick="triggerComingSoonAlert('מארז מגה מיסטרי 3 ב-1', 'מארז המגה המשולב (קלפים + חולצה + בובה) אינו זמין כרגע ויושק בקרוב באתר! בינתיים ניתן ליהנות ממארזי מיסטרי קלפים ומדבקות.')">
+                            <span class="soon-red-ribbon"><i class="fa-solid fa-clock"></i> בקרוב</span>
                             <span class="cube-badge"><i class="fa-solid fa-crown"></i> מארז 3 ב-1</span>
                             <div class="solibi-card-img-wrap">
                                 <img src="images/mega-mystery-vip.png" alt="מגה מיסטרי" onerror="this.src='images/soccerwe-mistery-pack.jpg.png'">
@@ -1149,19 +1204,19 @@
                                 <h3>מגה מיסטרי</h3>
                                 <p class="cube-subtext">מארז העל: קלפים ומדבקות + חולצת כדורגל + בובה</p>
                                 <div class="cube-bottom-row">
-                                    <span class="cube-price">החל מ-199.90 ₪</span>
-                                    <span class="cube-cta">לבחירת מארז <i class="fa-solid fa-arrow-left"></i></span>
+                                    <span class="cube-price">החל מ-149.90 ₪</span>
+                                    <span class="cube-cta">בקרוב באתר <i class="fa-solid fa-lock"></i></span>
                                 </div>
                             </div>
                         </a>
                     </div>
 
-                   
-<!-- אזור תחתון סימטרי: ימין מועדון האספנים | שמאל הסטנדרט של סוליבי -->
+                    <!-- אזור תחתון סימטרי: ימין מועדון האספנים (בקרוב) | שמאל הסטנדרט של סוליבי -->
                     <div class="solibi-bottom-split">
                         
-                        <!-- קובייה ימנית: מועדון האספנים VIP -->
-                        <div class="solibi-feature-box">
+                        <!-- קובייה ימנית: מועדון האספנים VIP (נעול עם תווית בקרוב) -->
+                        <div class="solibi-feature-box vip-soon-locked" onclick="triggerComingSoonAlert('מועדון האספנים של סוליבי VIP', 'ההרשמה למועדון האספנים הסגור של סוליבי תיפתח בקרוב יחד עם השקת האזור האישי והגרלות ה-VIP!')">
+                            <span class="soon-red-ribbon"><i class="fa-solid fa-clock"></i> בקרוב</span>
                             <div>
                                 <span class="vip-tag"><i class="fa-solid fa-crown"></i> SOLIBI VIP CLUB</span>
                                 <h3 class="vip-title">מועדון האספנים של סוליבי</h3>
@@ -1174,13 +1229,13 @@
                                 </div>
                             </div>
 
-                            <form class="vip-form" onsubmit="event.preventDefault(); alert('ברוכים הבאים למועדון האספנים של סוליבי!');">
-                                <input type="text" class="vip-input" placeholder="הזינו אימייל או מספר וואטסאפ..." required>
-                                <button type="submit" class="vip-submit-btn">הצטרפות למועדון <i class="fa-solid fa-arrow-left"></i></button>
+                            <form class="vip-form" onsubmit="event.preventDefault(); event.stopPropagation(); triggerComingSoonAlert('מועדון האספנים של סוליבי VIP', 'ההרשמה למועדון האספנים הסגור של סוליבי תיפתח בקרוב יחד עם השקת האזור האישי והגרלות ה-VIP!');">
+                                <input type="text" class="vip-input" placeholder="ההרשמה למועדון תיפתח בקרוב..." readonly onclick="event.stopPropagation(); triggerComingSoonAlert('מועדון האספנים של סוליבי VIP', 'ההרשמה למועדון האספנים הסגור של סוליבי תיפתח בקרוב יחד עם השקת האזור האישי והגרלות ה-VIP!');">
+                                <button type="submit" class="vip-submit-btn">ייפתח בקרוב <i class="fa-solid fa-lock"></i></button>
                             </form>
                         </div>
 
-                        <!-- קובייה שמאלית: הסטנדרט של סוליבי (4 קוביות אמון בסידור 2x2) -->
+                        <!-- קובייה שמאלית: הסטנדרט של סוליבי -->
                         <div class="solibi-feature-box">
                             <h3 class="standards-header"><i class="fa-solid fa-shield-halved"></i> הסטנדרט של סוליבי</h3>
                             
@@ -1189,7 +1244,7 @@
                                     <div class="standard-icon"><i class="fa-solid fa-medal"></i></div>
                                     <div class="standard-text">
                                         <h4>100% פריטים מקוריים</h4>
-                                        <p>קלפים, חולצות ופריטי אספנות רשמיים ומאומתים בלבד.</p>
+                                        <p>קלפים, מדבקות ופריטי אספנות רשמיים ומאומתים בלבד.</p>
                                     </div>
                                 </div>
 
@@ -1197,7 +1252,7 @@
                                     <div class="standard-icon"><i class="fa-solid fa-gem"></i></div>
                                     <div class="standard-text">
                                         <h4>שווי תכולה מובטח</h4>
-                                        <p>שווי הפריטים בכל קופסת מיסטרי גבוה ממחיר הקופסה.</p>
+                                        <p>תכולה עשירה ומפתיעה שנארזת בקפידה בכל קופסת מיסטרי.</p>
                                     </div>
                                 </div>
 
@@ -1224,123 +1279,15 @@
 
             </div>
 
-            <div id="view-packages" class="spa-view">
-                <div style="text-align: center; padding: 100px; color: var(--accent-gold);">
-                    <h2>כאן יופיעו המארזים שלנו</h2>
-                </div>
-            </div>
-
         </div>
 
         <!-- =========================================
-             פוטר יוקרתי (עם פס הפרדה באורך מלא!)
+             פוטר יוקרתי
              ========================================= -->
         <div id="ticker-placeholder"></div>
     </main>
 
-    <script>
-        function switchView(viewId, clickedElement) {
-            document.querySelectorAll('.spa-view').forEach(view => {
-                view.classList.remove('active');
-            });
-            document.getElementById(viewId).classList.add('active');
-
-            document.querySelectorAll('.sec-nav a').forEach(nav => {
-                nav.classList.remove('active');
-            });
-            
-            if(clickedElement) {
-                if(clickedElement.closest('.sec-dropdown')) {
-                    clickedElement.closest('.has-dropdown').querySelector('a').classList.add('active');
-                } else {
-                    clickedElement.classList.add('active');
-                }
-            }
-        }
-
-        const slides = document.querySelectorAll('.hero-slide');
-        let currentSlide = 0;
-        let slideInterval;
-
-        function showSlide(index) {
-            slides.forEach(slide => slide.classList.remove('active'));
-            slides[index].classList.add('active');
-        }
-
-        function nextSlide() {
-            currentSlide = (currentSlide + 1) % slides.length;
-            showSlide(currentSlide);
-        }
-
-        function prevSlide() {
-            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-            showSlide(currentSlide);
-        }
-
-        function moveSlide(direction) {
-            clearInterval(slideInterval); 
-            if(direction === 1) nextSlide();
-            if(direction === -1) prevSlide();
-            startAutoSlide(); 
-        }
-
-        function startAutoSlide() {
-            if (slides.length > 0) {
-                slideInterval = setInterval(nextSlide, 5000); 
-            }
-        }
-
-        function switchHomeCategory(catName, clickedTab) {
-            // מעביר את קו הזהב לכותרת שנלחצה
-            document.querySelectorAll('.home-tab-title').forEach(tab => tab.classList.remove('active'));
-            clickedTab.classList.add('active');
-
-            // מציג רק את 3 הקוביות של הקטגוריה שנבחרה ומסתיר את השנייה
-            document.getElementById('cat-mystery').style.setProperty('display', (catName === 'mystery') ? 'grid' : 'none', 'important');
-            document.getElementById('cat-packages').style.setProperty('display', (catName === 'packages') ? 'grid' : 'none', 'important');
-        }
-    </script>
-    <script>
-    // 1. שואב את ההדר ומסמן אוטומטית את הדף הפעיל
-    fetch('header.html')
-        .then(response => response.text())
-        .then(data => {
-            const placeholder = document.getElementById('header-placeholder');
-            if (!placeholder) return;
-            placeholder.innerHTML = data;
-
-            // זיהוי הדף הנוכחי מהכתובת למעלה (אם הכתובת ריקה בתיקייה הראשית -> זה index.html)
-            let currentPage = window.location.pathname.split('/').pop().toLowerCase();
-            if (!currentPage || currentPage === '') currentPage = 'index.html';
-            if (currentPage === 'checkout.html') currentPage = 'cart.html'; // מסמן עגלה גם בקופה
-
-            placeholder.querySelectorAll('.main-nav .gold-nav-item').forEach(link => {
-                const linkHref = (link.getAttribute('href') || '').toLowerCase();
-                link.classList.remove('raffle-nav-highlight');
-                if (linkHref === currentPage) {
-                    link.classList.add('raffle-nav-highlight');
-                }
-            });
-        });
-
-    // 2. שואב את הפוטר (הטיקר)
-    fetch('ticker.html')
-        .then(response => response.text())
-        .then(data => {
-            const placeholder = document.getElementById('ticker-placeholder');
-            if(placeholder) placeholder.innerHTML = data;
-        });
-</script>
-    <script>
-    // שואב את הפוטר מתוך קובץ ticker.html
-    fetch('ticker.html')
-        .then(response => response.text())
-        .then(data => {
-            const placeholder = document.getElementById('ticker-placeholder');
-            if(placeholder) placeholder.innerHTML = data;
-        });
-</script>
-<!-- החלון הצף של 4 מוצרי המיסטרי -->
+    <!-- החלון הצף של מוצרי המיסטרי (כרגע פעיל רק לקלפים ומדבקות, השאר שמורים בקוד לעתיד) -->
     <div class="mystery-modal-backdrop" id="solibiMysteryModal" onclick="if(event.target===this) closeSolibiMysteryModal()">
         <div class="mystery-modal-window" id="solibiMysteryModalContent" role="dialog" aria-modal="true"></div>
     </div>
@@ -1352,11 +1299,78 @@
     </div>
 
     <script>
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            if (!slides.length) return;
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            if (!slides.length) return;
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            if (!slides.length) return;
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function moveSlide(direction) {
+            clearInterval(slideInterval); 
+            if (direction === 1) nextSlide();
+            if (direction === -1) prevSlide();
+            startAutoSlide(); 
+        }
+
+        function startAutoSlide() {
+            if (slides.length > 1) {
+                slideInterval = setInterval(nextSlide, 5000); 
+            }
+        }
+
+        // פונקציית עזר שקוראת לחלונית ה"בקרוב" הגלובלית מההדר
+        window.triggerComingSoonAlert = function (title, desc) {
+            if (typeof window.openSolibiSoonModal === 'function') {
+                window.openSolibiSoonModal(title, desc);
+            } else {
+                alert(title + ' — ' + desc);
+            }
+        };
+
+        // 1. שואב את ההדר ומסמן אוטומטית את הדף הפעיל
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                const placeholder = document.getElementById('header-placeholder');
+                if (!placeholder) return;
+                placeholder.innerHTML = data;
+            });
+
+        // 2. שואב את הפוטר (ללא הכפילות שהייתה קודם)
+        fetch('ticker.html')
+            .then(response => response.text())
+            .then(data => {
+                const placeholder = document.getElementById('ticker-placeholder');
+                if (placeholder) placeholder.innerHTML = data;
+            });
+    </script>
+
+    <script>
     (function () {
+        // רשימת הקטגוריות שזמינות כרגע לרכישה (בעתיד אפשר להוסיף לכאן 'kits', 'figures', 'mega')
+        const ENABLED_MYSTERY_CATEGORIES = ['cards'];
+
         let currentModalCategory = 'cards';
         let selectedKitSize = 'L';
         let excludedTeamNote = '';
 
+        // כל 4 העולמות נשמרים בשלמותם בקוד להפעלה עתידית מיידית
         const MYSTERY_VAULT_DATA = {
             cards: {
                 stripTitle: 'סוליבי ספורט • מארזי מיסטרי קלפים ומדבקות כדורגל',
@@ -1736,6 +1750,11 @@
 
         window.openSolibiMysteryModal = function (categoryKey) {
             if (!MYSTERY_VAULT_DATA[categoryKey]) return;
+            // אם הקטגוריה עדיין לא הופעלה — מקפיץ את חלונית ה"בקרוב" במקום את חלון הרכישה
+            if (!ENABLED_MYSTERY_CATEGORIES.includes(categoryKey)) {
+                window.triggerComingSoonAlert('כרגע לא זמין • בקרוב!', 'עולם מיסטרי זה ייפתח בקרוב באתר. בינתיים ניתן לרכוש ממארזי מיסטרי קלפים ומדבקות!');
+                return;
+            }
             currentModalCategory = categoryKey;
             excludedTeamNote = '';
             renderMysteryModal();
@@ -1760,8 +1779,8 @@
         function syncHeaderCartBadge() {
             let total = 0;
             try {
-                const cart = JSON.parse(localStorage.getItem('solibi_cart') || '[]');
-                total = cart.reduce((s, it) => s + (it.quantity || it.qty || 1), 0);
+                const cart = JSON.parse(localStorage.getItem('solibiCart') || localStorage.getItem('solibi_cart') || '[]');
+                total = cart.reduce((s, it) => s + (it.qty || it.quantity || 1), 0);
             } catch (e) {}
             const badge = document.querySelector('.top-header .cart-badge');
             if (badge) {
@@ -1792,22 +1811,28 @@
                 }
             }
 
-            /* שומר גם לעגלה הראשית של האתר (cart.html) וגם לסנכרון מלא */
+            /* שומר במבנה אחיד גם ל-solibiCart (של דף העגלה והקופה) וגם ל-solibi_cart */
             try {
-                const mainCart = JSON.parse(localStorage.getItem('solibi_cart') || '[]');
-                const found = mainCart.find(x => (x.name || x.title) === fullTitle);
+                const rawCart = JSON.parse(localStorage.getItem('solibiCart') || localStorage.getItem('solibi_cart') || '[]');
+                const found = rawCart.find(x => (x.name || x.title) === fullTitle);
                 if (found) {
-                    found.quantity = (found.quantity || found.qty || 1) + 1;
+                    const nextQty = (found.qty || found.quantity || 1) + 1;
+                    found.qty = nextQty;
+                    found.quantity = nextQty;
                 } else {
-                    mainCart.push({
+                    rawCart.push({
                         name: fullTitle,
                         title: fullTitle,
                         price: pk.price,
-                        image: data.mainImg,
+                        img: data.fallbackImg || data.mainImg,
+                        image: data.fallbackImg || data.mainImg,
+                        qty: 1,
                         quantity: 1
                     });
                 }
-                localStorage.setItem('solibi_cart', JSON.stringify(mainCart));
+                const serialized = JSON.stringify(rawCart);
+                localStorage.setItem('solibiCart', serialized);
+                localStorage.setItem('solibi_cart', serialized);
             } catch (e) {}
 
             syncHeaderCartBadge();
@@ -1819,7 +1844,6 @@
             if (e.key === 'Escape') closeSolibiMysteryModal();
         });
 
-        /* סנכרון בועת העגלה בטעינת הדף */
         setTimeout(syncHeaderCartBadge, 450);
     })();
     </script>

@@ -49,9 +49,10 @@
         border-radius: 50px;
         border: 1px solid rgba(212, 175, 55, 0.55);
         box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 0 18px rgba(212, 175, 55, 0.12);
+        overflow: visible;
     }
 
-    /* כפתורי הכותרות במרכז */
+    /* כפתורי הכותרות במרכז (overflow: visible כדי שהתווית תשב מעל הכפתור בלי להיחתך) */
     .gold-nav-item {
         position: relative;
         color: #e2e8f0;
@@ -64,8 +65,9 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        overflow: hidden;
+        overflow: visible;
         transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        cursor: pointer;
     }
 
     .gold-nav-item i {
@@ -74,24 +76,12 @@
         transition: transform 0.3s ease, color 0.3s ease;
     }
 
-    /* הדגשה מיוחדת לכפתור הגרלת ה-VIP בקפסולה */
+    /* הדגשה מיוחדת לדף הפעיל בקפסולה */
     .gold-nav-item.raffle-nav-highlight {
         background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.06) 100%);
         border-color: rgba(212, 175, 55, 0.45);
         color: #fff3b0;
         font-weight: 800;
-    }
-
-    /* אפקט הברקת זהב חולפת במעבר עכבר */
-    .gold-nav-item::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        right: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.28), transparent);
-        transition: right 0.55s ease;
     }
 
     /* קו תחתון מוזהב שנפתח מהמרכז במעבר עכבר */
@@ -117,10 +107,6 @@
         box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
     }
 
-    .gold-nav-item:hover::before {
-        right: 100%;
-    }
-
     .gold-nav-item:hover::after {
         width: 55%;
     }
@@ -128,6 +114,27 @@
     .gold-nav-item:hover i {
         transform: scale(1.2) rotate(-8deg);
         color: #fff;
+    }
+
+    /* תווית "בקרוב" אדומה ואלגנטית שיושבת מעל הכותרת ולא מרחיבה אותה */
+    .nav-soon-pill {
+        position: absolute;
+        top: -9px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        color: #ffffff;
+        font-size: 9.5px;
+        font-weight: 900;
+        padding: 1.5px 8px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 215, 215, 0.75);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.75), 0 0 10px rgba(239, 68, 68, 0.55);
+        line-height: 1.15;
+        letter-spacing: 0.3px;
+        white-space: nowrap;
+        pointer-events: none;
+        z-index: 5;
     }
 
     /* בועת כמות פריטים בעגלה */
@@ -180,6 +187,134 @@
         font-size: 14px;
         pointer-events: none;
     }
+
+    /* התאמת התווית הצפה גם במובייל כדי שלא תיחתך בגלילה אופקית */
+    @media screen and (max-width: 768px) {
+        html body .main-nav {
+            padding-top: 10px !important;
+            overflow-y: visible !important;
+        }
+        .nav-soon-pill {
+            top: -7px;
+            font-size: 8.5px;
+            padding: 1px 6px;
+        }
+    }
+
+    /* =========================================
+       חלונית התראה גלובלית: "כרגע לא זמין - בקרוב!"
+       ========================================= */
+    .solibi-soon-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(3, 4, 6, 0.85);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        z-index: 9000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        direction: rtl;
+        font-family: 'Rubik', sans-serif;
+    }
+    .solibi-soon-backdrop.open {
+        display: flex;
+    }
+
+    .solibi-soon-box {
+        position: relative;
+        width: 100%;
+        max-width: 430px;
+        background:
+            radial-gradient(ellipse 90% 45% at 20% 10%, rgba(245, 215, 110, 0.20) 0%, transparent 60%),
+            linear-gradient(145deg, #191b22 0%, #0b0c10 58%, #12141a 100%);
+        border: 1.5px solid rgba(245, 215, 110, 0.65);
+        border-bottom: 3px solid #F5D76E;
+        border-radius: 20px;
+        padding: 30px 26px 24px 26px;
+        text-align: center;
+        box-shadow:
+            0 28px 70px rgba(0, 0, 0, 0.96),
+            0 0 28px rgba(212, 175, 55, 0.18),
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.18);
+        animation: soonModalPop 0.22s ease-out;
+    }
+
+    @keyframes soonModalPop {
+        from { opacity: 0; transform: translateY(10px) scale(0.95); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .solibi-soon-close {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(245, 215, 110, 0.5);
+        color: #F5D76E;
+        font-size: 15px;
+        font-weight: 900;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+    }
+    .solibi-soon-close:hover {
+        background: #F5D76E;
+        color: #0b0c10;
+    }
+
+    .solibi-soon-red-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 900;
+        padding: 4px 14px;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 210, 210, 0.7);
+        box-shadow: 0 0 14px rgba(239, 68, 68, 0.5);
+        margin-bottom: 14px;
+    }
+
+    .solibi-soon-title {
+        color: #ffffff;
+        font-size: 21px;
+        font-weight: 900;
+        margin: 0 0 8px 0;
+    }
+
+    .solibi-soon-desc {
+        color: #cbd5e1;
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0 0 20px 0;
+    }
+
+    .solibi-soon-ok-btn {
+        background: linear-gradient(135deg, #F5D76E 0%, #D4AF37 55%, #aa8423 100%);
+        color: #0b0c10;
+        border: 1px solid #FFF3B0;
+        border-radius: 11px;
+        padding: 10px 26px;
+        font-family: 'Rubik', sans-serif;
+        font-size: 14px;
+        font-weight: 900;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 6px 18px rgba(212, 175, 55, 0.32);
+    }
+    .solibi-soon-ok-btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.07);
+    }
 </style>
 
 <header class="top-header">
@@ -188,16 +323,15 @@
     
     <!-- מרכז: הכותרות בתוך מסגרת זהב אינטראקטיבית -->
     <nav class="main-nav">
-        <a href="login.html" class="gold-nav-item">
+        <a href="javascript:void(0)" class="gold-nav-item" onclick="window.openSolibiSoonModal('האזור האישי וההרשמה', 'מערכת ההתחברות והאזור האישי של סוליבי ספורט אינם זמינים כרגע וייפתחו בקרוב! בינתיים ניתן להזמין מארזי מיסטרי קלפים ומדבקות ישירות ללא צורך בהרשמה.')">
+            <span class="nav-soon-pill">בקרוב</span>
             <i class="fa-regular fa-user"></i> כניסה / התחברות
         </a>
         <a href="index.html" class="gold-nav-item">
             <i class="fa-solid fa-house"></i> ראשי
         </a>
-        <a href="catalog.html" class="gold-nav-item">
-            <i class="fa-solid fa-layer-group"></i> קטלוג
-        </a>
-        <a href="raffle.html" class="gold-nav-item raffle-nav-highlight">
+        <a href="javascript:void(0)" class="gold-nav-item" onclick="window.openSolibiSoonModal('הגרלת ה-VIP של סוליבי', 'מתחם הגרלות ה-VIP אינו זמין כרגע וייפתח בקרוב עם פרסים נדירים לאספנים! כרגע החנות פתוחה לרכישת מארזי מיסטרי קלפים ומדבקות.')">
+            <span class="nav-soon-pill">בקרוב</span>
             <i class="fa-solid fa-trophy"></i> הגרלת VIP
         </a>
         <a href="cart.html" class="gold-nav-item">
@@ -212,3 +346,55 @@
         <i class="fa-solid fa-magnifying-glass header-search-icon"></i>
     </div>
 </header>
+
+<!-- חלונית ההתראה הצפה ("כרגע לא זמין - בקרוב") עם כפתור איקס -->
+<div id="solibiSoonModal" class="solibi-soon-backdrop" onclick="if(event.target===this) window.closeSolibiSoonModal()">
+    <div class="solibi-soon-box" role="dialog" aria-modal="true">
+        <button type="button" class="solibi-soon-close" onclick="window.closeSolibiSoonModal()" title="סגור">✕</button>
+        <div class="solibi-soon-red-tag"><i class="fa-solid fa-clock"></i> כרגע לא זמין • בקרוב</div>
+        <h3 class="solibi-soon-title" id="solibiSoonTitle">ייפתח בקרוב!</h3>
+        <p class="solibi-soon-desc" id="solibiSoonDesc">עולם תוכן זה נמצא בהכנות אחרונות ויהיה זמין בקרוב באתר. כרגע ניתן לרכוש ממארזי מיסטרי קלפים ומדבקות!</p>
+        <button type="button" class="solibi-soon-ok-btn" onclick="window.closeSolibiSoonModal()">הבנתי, חזרה לאתר</button>
+    </div>
+</div>
+
+<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" style="display:none;" onload="
+    window.openSolibiSoonModal = function(title, desc) {
+        var m = document.getElementById('solibiSoonModal');
+        var t = document.getElementById('solibiSoonTitle');
+        var d = document.getElementById('solibiSoonDesc');
+        if (t && title) t.textContent = title;
+        if (d && desc) d.textContent = desc;
+        if (m) m.classList.add('open');
+    };
+    window.closeSolibiSoonModal = function() {
+        var m = document.getElementById('solibiSoonModal');
+        if (m) m.classList.remove('open');
+    };
+    if (!window._solibiSoonEscBound) {
+        window._solibiSoonEscBound = true;
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && window.closeSolibiSoonModal) window.closeSolibiSoonModal();
+        });
+    }
+
+    var p = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (p === '' || p === '/') p = 'index.html';
+    if (p === 'checkout.html') p = 'cart.html';
+    document.querySelectorAll('.main-nav .gold-nav-item').forEach(function(a) {
+        var h = (a.getAttribute('href') || '').split('?')[0].toLowerCase();
+        a.classList.toggle('raffle-nav-highlight', h === p);
+    });
+
+    try {
+        var c1 = JSON.parse(localStorage.getItem('solibiCart') || '[]');
+        var c2 = JSON.parse(localStorage.getItem('solibi_cart') || '[]');
+        var activeCart = c1.length ? c1 : c2;
+        var qty = activeCart.reduce(function(s, it) { return s + (it.qty || it.quantity || 1); }, 0);
+        var b = document.querySelector('.top-header .cart-badge');
+        if (b) {
+            b.textContent = qty;
+            b.style.display = qty > 0 ? 'inline-flex' : 'none';
+        }
+    } catch (err) {}
+">
