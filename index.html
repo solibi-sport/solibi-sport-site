@@ -1353,52 +1353,6 @@ html body #cat-mystery .solibi-card:hover {
         linear-gradient(160deg, #1b1e26 0%, #0f1116 55%, #151820 100%) !important;
 }
 
-/* =========================================================
-   התאמת תמונת התוכן הפנורמית בהירו ובחלון הצף
-   ========================================================= */
-
-/* 1. החזרת גובה ההירו המקורי (300px) + מתיחת התמונה לצדדים בלבד */
-@media screen and (min-width: 769px) {
-    html body .full-hero-slider {
-        height: 300px !important;
-    }
-
-    html body .full-hero-slider .slide-center-img {
-        max-width: 90% !important;
-        width: 90% !important;
-        height: 84% !important;
-    }
-
-    html body .full-hero-slider .slide-center-img img[src*="mystery-kits-split"] {
-        max-height: 240px !important; /* מנצל את הגובה הקיים בתוך ה-300px בלי להגביה את ההירו */
-        max-width: 100% !important;
-        width: auto !important;
-        height: auto !important;
-        transform: scaleX(1.22) !important; /* מותח רק לצדדים! */
-        border-radius: 12px;
-        filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 18px rgba(212, 175, 55, 0.16)) !important;
-    }
-
-    /* התאמת במת האור הזהובה מתחת לפריסה הרחבה */
-    html body .full-hero-slider .slide-center-img::after {
-        width: 640px !important;
-        height: 20px !important;
-        bottom: -8px !important;
-    }
-}
-
-/* שמירה על גובה 250px הקומפקטי גם בלפטופים */
-@media screen and (min-width: 769px) and (max-width: 1550px) {
-    html body .full-hero-slider {
-        height: 250px !important;
-    }
-
-    html body .full-hero-slider .slide-center-img img[src*="mystery-kits-split"] {
-        max-height: 198px !important;
-        transform: scaleX(1.26) !important;
-    }
-}
-
 /* 2. מסגרת תצוגה יוקרתית לתמונת "תוכן המיסטרי" בחלון הצף */
 .mm-content-showcase-box {
     width: 100%;
@@ -1557,6 +1511,116 @@ html body .mm-spec-top {
     font-size: 12.4px !important;
 }
 
+/* הסתרת התגית השמאלית העליונה בשורות הפירוט (מותגי העל, מובטח בחבילה וכו') */
+html body .mm-spec-item .mm-hit-pill {
+    display: none !important;
+}
+
+html body .mm-spec-item .mm-spec-top {
+    grid-template-columns: 1fr !important;
+}
+
+/* =========================================================
+   כפתור זכוכית מגדלת + תמונה צפה גדולה מחוץ לגבולות הקובייה והמודאל
+   ========================================================= */
+html body .mm-content-showcase-box {
+    position: relative !important;
+}
+
+.mm-zoom-trigger {
+    position: absolute;
+    bottom: 9px;
+    left: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(11, 12, 16, 0.9);
+    border: 1px solid rgba(245, 215, 110, 0.7);
+    color: #F5D76E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    cursor: zoom-in;
+    z-index: 15;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85), 0 0 10px rgba(212, 175, 55, 0.25);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mm-zoom-trigger:hover {
+    background: #F5D76E;
+    color: #090a0d;
+}
+
+/* חלונית התמונה הצפה ברמת המסך כולו - מחוץ לכל הקוביות */
+.solibi-global-zoom-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    width: min(920px, 88vw);
+    background: linear-gradient(145deg, #161820 0%, #090a0e 100%);
+    border: 1.5px solid #F5D76E;
+    border-radius: 18px;
+    padding: 14px 18px 18px;
+    box-shadow:
+        0 35px 95px rgba(0, 0, 0, 0.96),
+        0 0 0 100vmax rgba(0, 0, 0, 0.6),
+        0 0 40px rgba(245, 215, 110, 0.3);
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    direction: rtl;
+}
+
+.solibi-global-zoom-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.mm-zoom-caption {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #FFF3B0;
+    text-align: center;
+    margin-bottom: 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(245, 215, 110, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.solibi-global-zoom-overlay img {
+    width: 100%;
+    max-height: 72vh;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
+}
+
+/* שליטה נוחה בגודל ורוחב קופסת המיסטרי בהירו (דסקטופ) */
+@media screen and (min-width: 769px) {
+    html body .full-hero-slider .slide-center-img {
+        max-width: 68% !important;
+        height: 82% !important;
+    }
+
+    html body .full-hero-slider .slide-center-img img[src*="mystery-cards"] {
+        max-height: 225px !important;
+        transform: scale(1.99, 1.69) !important; /* הראשון = רוחב, השני = גובה */
+    }
+
+    html body .full-hero-slider .slide-center-img::after {
+        width: 270px !important;
+    }
+}
+
     </style>
     <link rel="stylesheet" href="mobile-webapp.css" media="(max-width: 768px)">
 </head>
@@ -1582,7 +1646,7 @@ html body .mm-spec-top {
                         <div class="hero-slide active">
                             <div class="bg-text">מיסטרי בוקס</div>
                             <div class="slide-center-img" style="cursor:pointer;" onclick="openSolibiMysteryModal('cards')">
-                                <img src="images/mystery-kits-split.webp.png" alt="תוכן מארזי מיסטרי קלפים ומדבקות">
+                                <img src="images/mystery-cards.webp.png" alt="מארז מיסטרי קלפים ומדבקות">
                             </div>
                             <div class="slide-bottom-info">
                                 <div class="price-side">החל מ-49.90 ₪</div>
@@ -1754,7 +1818,14 @@ html body .mm-spec-top {
     <div class="mystery-modal-backdrop" id="solibiMysteryModal" onclick="if(event.target===this) closeSolibiMysteryModal()">
         <div class="mystery-modal-window" id="solibiMysteryModalContent" role="dialog" aria-modal="true"></div>
     </div>
-
+<!-- תצוגת זום צפה מחוץ לקוביות (מופעלת במעבר עכבר על זכוכית המגדלת) -->
+    <div class="solibi-global-zoom-overlay" id="solibiGlobalZoom">
+        <div class="mm-zoom-caption">
+            <i class="fa-solid fa-magnifying-glass-plus" style="color:#F5D76E;"></i>
+            <span>תצוגה מוגדלת • דוגמאות לקלפים ומעטפות ממאגר המיסטרי</span>
+        </div>
+        <img id="solibiGlobalZoomImg" src="images/mystery-kits-split.webp.png" alt="תצוגה מוגדלת של תוכן המיסטרי">
+    </div>
     <!-- הודעת אישור הוספה לעגלה -->
     <div class="solibi-cart-toast" id="solibiCartToast">
         <i class="fa-solid fa-circle-check" style="color:#F5D76E; font-size:17px;"></i>
@@ -1841,41 +1912,33 @@ html body .mm-spec-top {
                 fallbackImg: 'images/mystery-cards.webp.png',
                 pills: ['מעטפות מקוריות Topps & Panini', 'הגנה קשיחה לקלפים נדירים'],
                 rightTitle: 'בחר את סוג מארז הקלפים והמדבקות',
-                rightDesc: 'מסלול PRO מקצועי לבוגרים ואספנים המחפשים נדירות וערך, או מסלול חווייתי ועשיר לילדים ומתחילים.',
+                rightDesc: 'בחרו בין מארז פרימיום לאספנים מתקדמים מסדרות היוקרה, לבין מארז הפתעה חווייתי וכיפי לילדים ואספנים מתחילים.',
                 needsSize: false,
                 gallery: [],
                 packs: [
                     {
-                        name: 'מיסטרי אספנים PRO',
+                        name: 'מיסטרי לאספנים מתקדמים',
                         badge: 'לבוגרים ואספנים • מומלץ',
                         featured: true,
-                        subtitle: 'מארז פרימיום מסדרות יוקרה (Chrome / Prizm), מהדורות מוגבלות וסיכויי פגיעה בקלפי על.',
+                        subtitle: 'מארז פרימיום המותאם לאספנים מתקדמים ולבוגרים — ממוקד בסדרות יוקרה מובילות, פריטי אספנות ממוגנים וקלפים בעלי נדירות וערך אספני גבוה יותר.',
                         price: 99.90,
-                        perks: [
-                            'מעטפות רשמיות מסדרות בכירות (Topps Chrome / UCC)',
-                            'קלף Special Insert / Parallel מובטח בטופלודר קשיח',
-                            'משתתף בסיכויי הפגיעה בקלפים ממוספרים, מדורגים וחתימות'
-                        ]
+                        perks: []
                     },
                     {
                         name: 'מיסטרי ילדים ואספנים מתחילים',
                         badge: 'מותאם לילדים',
                         featured: false,
-                        subtitle: 'שפע מעטפות, מדבקות וכוכבי על (אמבפה, ימאל, הולאנד, מסי ועוד) שכיף לפתוח ולאסוף.',
+                        subtitle: 'מארז הפתעה כיפי וצבעוני לילדים המכיל קלפים ומדבקות מסדרות אהובות ונגישות (כמו Match Attax, Adrenalyn XL ועוד) — מיועד להעניק לילדים את אלמנט ההפתעה וחוויית פתיחה מרגשת וייחודית.',
                         price: 49.90,
-                        perks: [
-                            'כמות עשירה של מעטפות קלפים ומדבקות לפתיחה מהנה',
-                            'קלפי כוכבים אהובים + קלף מבריק מובטח בכל מארז',
-                            'שרוולי מגן ראשונים לשמירה על האוסף החדש'
-                        ]
+                        perks: []
                     }
                 ],
-                leftSpecTitle: 'פירוט תכולת המיסטרי וסיכויי פגיעה (Odds)',
+                leftSpecTitle: 'פירוט תכולת המיסטרי וסיכויי פגיעה',
                 leftSpecIcon: 'fa-dice',
                 leftSpecType: 'odds',
                 leftSpecItems: [
                    {
-                        title: '1. מעטפות סגורות מקוריות (מהמאגר)',
+                        title: '1. מעטפות מדבקות סגורות ומקוריות',
                         hitRate: 'מובטח: מעטפה 1',
                         badges: [
                             { type: 'guarantee', text: 'מובטח: מעטפה 1 סגורה בכל חבילה' },
@@ -1887,16 +1950,16 @@ html body .mm-spec-top {
                         sub: ''
                     },
                     {
-                        title: '2. קלפי פרימיום Topps Chrome & Panini Prizm',
+                        title: '2. קלפי פרימיום יוקרתיים',
                         hitRate: 'מותגי העל',
                         badges: [
-                            { type: 'guarantee', text: 'מובטח: 6 קלפי Base • 4 קלפי Insert • 1 קלף ממוספר' },
-                            { type: 'odds', text: 'קלף מדורג (Graded): 1 ל-15 חבילות' }
+                           { type: 'guarantee', text: 'מובטח: 6 קלפי בייס • 4 קלפי אינסרט • 1 קלף ממוספר' },
+                            { type: 'odds', text: 'קלף מדורג : 1 ל-15 חבילות' }
                         ],
                         sub: ''
                     },
                     {
-                        title: '3. מדבקות כדורגל מרחבי העולם',
+                        title: '3. מדבקות כדורגל משלל אוספים',
                         hitRate: 'מובטח בחבילה',
                         badges: [
                             { type: 'guarantee', text: 'מובטח: 10 מדבקות רנדומליות משלל אוספים שונים' }
@@ -2204,10 +2267,15 @@ html body .mm-spec-top {
                             ${currentModalCategory === 'cards' ? `
                                 <div class="mm-spec-head" style="margin-bottom: 2px;">
                                     <span><i class="fa-solid fa-layer-group" style="color:#F5D76E; margin-left:6px;"></i> תוכן המיסטרי • הצצה לקלפים ולמעטפות במאגר</span>
-                                    <span style="font-size:10.5px; color:#D4AF37;">ORIGINAL PACKS</span>
                                 </div>
-                                <div class="mm-content-showcase-box">
-                                    <img src="images/mystery-kits-split.webp.png" alt="תוכן המיסטרי - קלפים ומדבקות">
+                               <div class="mm-content-showcase-box">
+                                    <img class="mm-showcase-main-img" src="images/mystery-kits-split.webp.png" alt="תוכן המיסטרי - קלפים ומדבקות">
+                                    <div class="mm-zoom-trigger"
+                                         onmouseenter="document.getElementById('solibiGlobalZoom').classList.add('active')"
+                                         onmouseleave="document.getElementById('solibiGlobalZoom').classList.remove('active')"
+                                         aria-label="הגדלת תמונה">
+                                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    </div>
                                 </div>
                                 
                             ` : `
@@ -2235,7 +2303,6 @@ html body .mm-spec-top {
                         <div class="mm-box-panel">
                             <div class="mm-spec-head">
                                 <span><i class="fa-solid ${data.leftSpecIcon}" style="color:#F5D76E; margin-left:6px;"></i> ${data.leftSpecTitle}</span>
-                                <span style="font-size:10.5px; color:#D4AF37;">SOLIBI OFFICIAL</span>
                             </div>
                             ${buildSpecListHtml(data)}
                         </div>
