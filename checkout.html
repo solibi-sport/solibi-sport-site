@@ -1095,23 +1095,29 @@
 
             let savedOrderId = null;
 
-            // 1. שמירת ההזמנה בטבלת orders ב-Supabase
+            // 1. שמירת ההזמנה בטבלת orders ב-Supabase (ללא .select כדי לעמוד בחוקי אבטחת RLS!)
             if (supabaseClient) {
-                try {
-                    const { data: insertedOrder, error: dbErr } = await supabaseClient
-                        .from('orders')
-                        .insert([orderPayload])
-                        .select('id, order_number')
-                        .single();
+                const { error: dbErr } = await supabaseClient
+                    .from('orders')
+                    .insert([orderPayload]);
 
-                    if (dbErr) {
-                        console.warn('Supabase order insert warning:', dbErr.message);
-                    } else if (insertedOrder) {
-                        savedOrderId = insertedOrder.id;
-                    }
-                } catch (e) {
-                    console.warn('Supabase insert error:', e);
+                if (dbErr) {
+                    console.error('Supabase order insert error:', dbErr);
+                    payBtn.disabled = false;
+                    payBtn.innerHTML = originalBtnHtml;
+                    showCheckoutError('שגיאה בשמירת ההזמנה בשרת: ' + dbErr.message);
+                    return;
                 }
+            } else {
+                console.error('supabaseClient is null - check supabaseClient.js');
+                payBtn.disabled = false;
+                payBtn.innerHTML = originalBtnHtml;
+                showCheckoutError('לא נמצא חיבור ל-Supabase (בדוק את הקובץ supabaseClient.js).');
+                return;
+            }
+
+            // 2. קריאה ל-Edge Function ב-Supabase שמפיקה קישור תשלום ב-Morning (או כל ספק סליקה)
+            if (supabaseClient) {
 
                 // 2. קריאה ל-Edge Function ב-Supabase שמפיקה קישור תשלום ב-Morning (או כל ספק סליקה)
                 try {
